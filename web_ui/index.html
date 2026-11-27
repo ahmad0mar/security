@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishingHunter — Kitsune Guard Terminal Workbench</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkbench">Skip to Threat Workbench</a>
+
+  <div class="shell-container">
+    <!-- Welcome Banner Box (Rule 7) -->
+    <header class="term-box welcome-banner" aria-label="Kitsune Guard Workbench Header">
+      <span class="term-box-title accent" id="welcomeBoxTitle">┌─ KITSUNE GUARD ────────────────────────────────────┐</span>
+
+      <div class="welcome-grid">
+        <div class="welcome-fox-frame">
+          <img id="welcomeFoxSprite" class="welcome-fox-img" src="/ui/sprites/idle.png" width="64" height="64" alt="Kitsune Guard pixel fox sprite">
+        </div>
+
+        <div class="welcome-meta">
+          <div class="welcome-top-row">
+            <div class="welcome-brand-line">
+              <h1 class="welcome-title">Kitsune Guard</h1>
+              <span class="welcome-version">v2.1 · Terminal Threat Workbench</span>
+            </div>
+
+            <div class="welcome-actions">
+              <button type="button" class="key-btn compact" id="apiKeyToggleBtn" aria-expanded="false" aria-controls="apiKeyDrawer" title="Configure X-API-Key">[ API Key ]</button>
+              <button type="button" class="key-btn compact" id="themeToggleBtn" aria-label="Toggle dark and light terminal theme" title="Switch Dark / Light (Alt+T)">[ Theme: Dark ]</button>
+              <button type="button" class="key-btn compact" id="headerSummonBtn" title="Open Kitsune Chat (Ctrl+Shift+H)">[ Ask Kitsune ]</button>
+            </div>
+          </div>
+
+          <div class="welcome-status-line" id="serverHealthPill" role="status" aria-live="polite">
+            <span class="status-badge-inline">
+              <span class="status-glyph" id="serverStatusDot">●</span>
+              <span id="serverStatusLabel">Connecting…</span>
+            </span>
+            <span>|</span>
+            <span id="apiKeyStatusBadge">Key: Open</span>
+            <span>|</span>
+            <span id="modelAccuracyBadge">Model: ready</span>
+          </div>
+
+          <div class="welcome-counts-line">
+            <span>Checks: <strong id="kpiTotalScans">0</strong></span>
+            <span>Threats caught: <strong class="danger-text" id="kpiThreatsCaught">0</strong></span>
+            <span>Lookalikes blocked: <strong class="accent-text" id="kpiLookalikes">0</strong></span>
+            <span>Active layers: <strong id="kpiLayersCount">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible API Key Config Sub-box -->
+      <div class="apikey-drawer" id="apiKeyDrawer" hidden>
+        <div class="apikey-inner">
+          <label for="apiKeyInput" class="apikey-label">Optional <code>X-API-Key</code> (if <code>PH_API_KEY</code> is set on server):</label>
+          <div class="apikey-controls">
+            <input type="password" id="apiKeyInput" class="text-input" placeholder="Enter PH_API_KEY…" autocomplete="off" style="width: 220px;">
+            <button type="button" class="key-btn primary compact" id="saveApiKeyBtn">[ Save ]</button>
+            <button type="button" class="key-btn compact" id="clearApiKeyBtn">[ Clear ]</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Terminal Workspace -->
+    <main id="mainWorkbench" class="workbench">
+      <!-- Left Column: Bracket Tabs, Prompt Input, Spinner, Transcript Report -->
+      <section class="primary-column" aria-label="Security Inspection Panel">
+        <!-- Bracketed Tabs (Rule 8) -->
+        <div class="mode-bar" role="tablist" aria-label="Inspection mode">
+          <button type="button" role="tab" aria-selected="true" class="mode-pill active" data-mode="url" id="tab-url">[ URL ]</button>
+          <button type="button" role="tab" aria-selected="false" class="mode-pill" data-mode="sms" id="tab-sms">[ SMS ]</button>
+          <button type="button" role="tab" aria-selected="false" class="mode-pill" data-mode="email" id="tab-email">[ Email ]</button>
+          <button type="button" role="tab" aria-selected="false" class="mode-pill" data-mode="lookalike" id="tab-lookalike">[ Radar ]</button>
+        </div>
+
+        <!-- Prompt Input Box (Rule 8) -->
+        <form class="term-box composer-box" id="scanForm" novalidate>
+          <span class="term-box-title">┌─ INPUT PROMPT ───────┐</span>
+
+          <!-- URL Panel -->
+          <div class="composer-panel" id="panel-url">
+            <label for="urlInput" class="sr-only">Enter URL to inspect</label>
+            <div class="prompt-input-row">
+              <span class="prompt-marker" aria-hidden="true">&gt;<span class="cursor-block"></span></span>
+              <input type="url" id="urlInput" class="composer-input" placeholder="Paste suspicious URL, e.g. http://sbi-kyc-update.invalid/login" autocomplete="off">
+            </div>
+          </div>
+
+          <!-- SMS Panel -->
+          <div class="composer-panel" id="panel-sms" hidden>
+            <label for="smsInput" class="sr-only">Paste SMS or WhatsApp message</label>
+            <div class="prompt-input-row">
+              <span class="prompt-marker" aria-hidden="true">&gt;</span>
+              <textarea id="smsInput" class="composer-textarea" rows="3" placeholder="Paste SMS or WhatsApp alert (KYC freeze, UPI collect, bank OTP lure)…"></textarea>
+            </div>
+          </div>
+
+          <!-- Email Panel -->
+          <div class="composer-panel" id="panel-email" hidden>
+            <div class="email-fields-row">
+              <div>
+                <label for="emailSenderInput" class="field-label">Sender address</label>
+                <input type="text" id="emailSenderInput" class="text-input" placeholder="e.g. alert@sbi-security-update.tk">
+              </div>
+              <div>
+                <label for="emailSubjectInput" class="field-label">Subject line</label>
+                <input type="text" id="emailSubjectInput" class="text-input" placeholder="e.g. URGENT: Verify your netbanking KYC">
+              </div>
+            </div>
+            <label for="emailBodyInput" class="field-label">Email body</label>
+            <div class="prompt-input-row">
+              <span class="prompt-marker" aria-hidden="true">&gt;</span>
+              <textarea id="emailBodyInput" class="composer-textarea" rows="3" placeholder="Paste the email content here…"></textarea>
+            </div>
+          </div>
+
+          <!-- Lookalike Panel -->
+          <div class="composer-panel" id="panel-lookalike" hidden>
+            <label for="lookalikeInput" class="sr-only">Domain or protected Indian brand</label>
+            <div class="prompt-input-row">
+              <span class="prompt-marker" aria-hidden="true">&gt;</span>
+              <input type="text" id="lookalikeInput" class="composer-input" placeholder="Enter domain (sbl.co.in, paytm-refund.tk) or brand (sbi, hdfc, phonepe)…" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="hint-line">shift+0 inspect · ctrl+enter analyze · esc close · ? shortcuts</div>
+
+          <div class="composer-footer">
+            <div class="preset-strip" id="presetStrip" aria-label="Quick demo presets"></div>
+            <button type="submit" class="key-btn primary" id="analyzeSubmitBtn">[ Analyze ]</button>
+          </div>
+        </form>
+
+        <!-- Inline Error Banner -->
+        <div class="inline-alert" id="formErrorBanner" role="alert" hidden></div>
+
+        <!-- Fox Spinner Line (Rule 11) -->
+        <div class="spinner-box" id="scanSkeleton" role="status" aria-live="polite" hidden>
+          <span id="scanSpinnerGlyph">*</span> <span id="scanSpinnerVerb">Sniffing</span>… (<span id="scanElapsedSec">0</span>s)
+        </div>
+
+        <!-- Empty Terminal Prompt State -->
+        <div class="term-box empty-workbench" id="emptyState">
+          <span class="term-box-title">┌─ TRANSCRIPT READY ───┐</span>
+          <h2 class="empty-title">Ready to inspect your first artifact</h2>
+          <p class="empty-desc">
+            Paste a URL, smishing SMS, email, or bank domain above — or choose a preset — to print a structured transcript, text risk bar, and Explainable AI breakdown.
+          </p>
+        </div>
+
+        <!-- Live Transcript Report Output (Rules 9 & 10) -->
+        <article class="term-box report-card" id="reportContainer" aria-live="polite" hidden>
+          <span class="term-box-title accent" id="reportTypeTag">┌─ TRANSCRIPT ─────────┐</span>
+
+          <!-- Transcript Top Command Line -->
+          <div class="transcript-head-line">
+            <span class="t-bullet" id="transcriptBulletGlyph">●</span>
+            <span id="reportActionLabel">Analyzing artifact</span>
+            <code class="t-target" id="reportTargetText"></code>
+          </div>
+
+          <!-- Indented Connector Summary Lines -->
+          <div class="transcript-branch-list">
+            <div class="t-branch-row">
+              <span class="t-connector" data-glyph="branch">└</span>
+              <span class="t-key">Verdict</span>
+              <span>
+                <span class="verdict-badge" id="reportVerdictBadge">SAFE</span>
+                <span> (<span id="reportScoreNum">0</span>% · <span id="reportTimingTag">0 ms</span>)</span>
+              </span>
+            </div>
+            <div class="t-branch-row">
+              <span class="t-connector" data-glyph="branch">└</span>
+              <span class="t-key">Summary</span>
+              <span id="reportHeadline">—</span>
+            </div>
+          </div>
+
+          <!-- Text Risk Bar (Rule 10) -->
+          <pre class="risk-text-bar safe" id="riskTextBar">RISK [----------] 0%  SAFE</pre>
+
+          <!-- Lookalike Alert (conditional) -->
+          <div class="callout-danger" id="lookalikeCallout" hidden>
+            <div class="callout-title" id="lookalikeCalloutTitle">Lookalike Domain Impersonation Detected</div>
+            <p class="callout-body" id="lookalikeCalloutBody"></p>
+          </div>
+
+          <!-- Terminal Key Action Toolbar (Rule 13) -->
+          <div class="report-toolbar">
+            <button type="button" class="key-btn compact" id="askMascotExplainBtn">[ Discuss ]</button>
+            <button type="button" class="key-btn compact" id="copyReportBtn">[ Copy .md ]</button>
+            <button type="button" class="key-btn compact" id="downloadReportBtn">[ Download .md ]</button>
+            <div class="feedback-group" id="feedbackGroup" hidden>
+              <button type="button" class="key-btn compact safe-tone" id="feedbackSafeBtn" title="Mark verdict accurate or safe">[ Mark Safe ]</button>
+              <button type="button" class="key-btn compact danger-tone" id="feedbackPhishBtn" title="Report phishing">[ Report Phishing ]</button>
+            </div>
+          </div>
+
+          <!-- Detection Signals with Explicit Prefixes ([!], [✓], [i]) -->
+          <section class="report-section" id="reasonsSection" hidden>
+            <div class="section-head">
+              <h3>Detection Signals &amp; Rule Hits</h3>
+            </div>
+            <ul class="findings-list" id="findingsList"></ul>
+          </section>
+
+          <!-- Explainable AI Section (/explain_url) -->
+          <section class="report-section" id="xaiSection" hidden>
+            <div class="section-head">
+              <h3>Explainable AI Feature Contributions</h3>
+              <span class="section-caption" id="xaiCaption">Exact logistic log-odds attribution</span>
+            </div>
+            <div class="xai-grid">
+              <div class="xai-column">
+                <div class="xai-col-title risk">Signals Pushing Toward Phishing</div>
+                <div id="xaiPhishingBars" class="xai-bars"></div>
+              </div>
+              <div class="xai-column">
+                <div class="xai-col-title safe">Signals Pushing Toward Legitimate</div>
+                <div id="xaiLegitBars" class="xai-bars"></div>
+              </div>
+            </div>
+            <div class="lexical-strip" id="xaiLexicalStrip"></div>
+          </section>
+
+          <!-- Extracted URLs (SMS) or Lookalike Variants (Radar) -->
+          <section class="report-section" id="subItemsSection" hidden>
+            <div class="section-head">
+              <h3 id="subItemsHeading">Embedded Links</h3>
+            </div>
+            <div class="subitems-grid" id="subItemsList"></div>
+          </section>
+
+          <!-- 6-Layer Matrix -->
+          <section class="report-section" id="layersSection" hidden>
+            <div class="section-head">
+              <h3>Multi-Layer Detection Matrix</h3>
+              <span class="section-caption" id="ensembleCaption"></span>
+            </div>
+            <div class="layers-grid" id="layersGrid"></div>
+          </section>
+
+          <!-- Recommendations & Cybercrime 1930 Guidance -->
+          <section class="report-section" id="recommendationsSection" hidden>
+            <div class="section-head">
+              <h3>Recommended Actions</h3>
+            </div>
+            <ul class="recommendations-list" id="recommendationsList"></ul>
+            <div class="helpline-banner" id="helplineBanner" hidden>
+              <strong>[!] Indian Financial Fraud Response:</strong> If you clicked a link, shared an OTP, or approved a UPI mandate, immediately call <strong>1930</strong> (National Cybercrime Helpline) or file at <code>cybercrime.gov.in</code>.
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <!-- Right Column: Recent Inspections Box & Optional Keyboard Shortcuts Box -->
+      <aside class="secondary-column" aria-label="Session History and Shortcuts">
+        <div class="term-box history-card">
+          <span class="term-box-title">┌─ RECENT INSPECTIONS ─┐</span>
+          <div class="side-card-head">
+            <h2>Session Ledger</h2>
+            <div class="history-filters" role="group" aria-label="Filter scan history">
+              <button type="button" class="filter-chip active" data-filter="all">[ All ]</button>
+              <button type="button" class="filter-chip" data-filter="threats">[ Threats ]</button>
+              <button type="button" class="filter-chip" data-filter="safe">[ Safe ]</button>
+            </div>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="history-empty">No scans yet in this session.</div>
+          </div>
+          <div class="history-footer">
+            <button type="button" class="key-btn compact" id="clearHistoryBtn">[ Clear ]</button>
+            <button type="button" class="key-btn compact" id="exportSessionBtn">[ Export .md ]</button>
+          </div>
+        </div>
+
+        <div class="term-box shortcuts-box" id="shortcutsDrawer" hidden>
+          <span class="term-box-title">┌─ SHORTCUTS ──────────┐</span>
+          <div class="side-card-head">
+            <h2>Keyboard Shortcuts</h2>
+            <button type="button" class="key-btn compact" id="closeShortcutsBtn">[ Esc ]</button>
+          </div>
+          <div class="shortcuts-grid">
+            <div class="shortcut-row"><span>Run inspection</span><code>Ctrl+Enter</code></div>
+            <div class="shortcut-row"><span>Toggle theme</span><code>Alt+T</code></div>
+            <div class="shortcut-row"><span>Kitsune chat drawer</span><code>Ctrl+Shift+H</code></div>
+            <div class="shortcut-row"><span>Extension link inspect</span><code>Shift+0</code></div>
+            <div class="shortcut-row"><span>Toggle shortcuts</span><code>?</code></div>
+            <div class="shortcut-row"><span>Close drawers</span><code>Esc</code></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Dim One-Line Footer Status Bar (Rule 14) -->
+  <footer class="status-footer" aria-label="Workbench status bar">
+    <div class="status-footer-inner">
+      <div class="footer-left">
+        <span id="footerHealthText">Server: connecting…</span>
+        <span>|</span>
+        <span id="footerThemeText">Theme: dark</span>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="footer-link-btn" id="footerShortcutsBtn">? for shortcuts</button>
+        <span>·</span>
+        <span>Ctrl+Shift+H Kitsune</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <!-- Floating Pop-up Assistant Character & Terminal Chat Window (Screen 4) -->
+  <div class="assistant-root">
+    <div class="assistant-nudge" id="assistantNudge">
+      <span>&gt; Ask Kitsune!</span>
+      <button type="button" class="nudge-close" id="dismissNudgeBtn" aria-label="Dismiss tip">&times;</button>
+    </div>
+
+    <section class="assistant-drawer" id="assistantDrawer" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" aria-hidden="true">
+      <header class="assistant-header">
+        <div class="assistant-persona">
+          <div class="mascot-avatar small" id="drawerMascot" data-mood="idle" aria-hidden="true">
+            <img src="/ui/sprites/idle.png" width="36" height="36" alt="">
+          </div>
+          <div>
+            <h2 id="assistantTitle" class="assistant-name">┌─ KITSUNE CHAT ─┐</h2>
+            <div class="assistant-status" id="assistantMoodLabel">Ready · links, SMS &amp; reports</div>
+          </div>
+        </div>
+        <div class="assistant-header-actions">
+          <button type="button" class="key-btn compact" id="clearChatBtn" aria-label="Clear assistant conversation" title="New conversation">[ Clr ]</button>
+          <button type="button" class="key-btn compact" id="closeAssistantBtn" aria-label="Close assistant (Escape)" title="Minimize">[ × ]</button>
+        </div>
+      </header>
+
+      <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+
+      <div class="assistant-chips" aria-label="Assistant quick commands">
+        <button type="button" class="cmd-chip" data-cmd="get report">[ get report ]</button>
+        <button type="button" class="cmd-chip" data-cmd="explain">[ explain ]</button>
+        <button type="button" class="cmd-chip" data-cmd="test https://sbi-kyc-update.invalid/login">[ test link ]</button>
+        <button type="button" class="cmd-chip" data-cmd="sms URGENT: Your HDFC KYC is suspended. Update at http://hdfc-kyc-demo.invalid">[ scan sms ]</button>
+        <button type="button" class="cmd-chip" data-cmd="lookalike paytm-refund.tk">[ lookalike ]</button>
+        <button type="button" class="cmd-chip" data-cmd="health">[ health ]</button>
+      </div>
+
+      <form class="assistant-composer" id="assistantForm">
+        <label for="assistantInput" class="sr-only">Message Kitsune Guard</label>
+        <div class="chat-prompt-row">
+          <span class="prompt-marker" aria-hidden="true">&gt;</span>
+          <input type="text" id="assistantInput" class="assistant-input" placeholder="'test https://…', 'get report', 'explain'…" autocomplete="off">
+        </div>
+        <button type="submit" class="key-btn primary compact" aria-label="Send command">[ Send ]</button>
+      </form>
+
+      <footer class="chat-footer">
+        <span id="chatFooterHealth">● Server: checking…</span>
+        <span id="chatFooterTheme">Theme: dark · Esc close</span>
+      </footer>
+    </section>
+
+    <button type="button" class="mascot-fab" id="mascotFab" aria-expanded="false" aria-controls="assistantDrawer" aria-label="Open Kitsune Guard Assistant">
+      <div class="mascot-avatar fab-avatar" id="fabMascot" data-mood="idle" aria-hidden="true">
+        <img src="/ui/sprites/idle.png" width="56" height="56" alt="">
+      </div>
+      <span class="fab-badge" id="fabStatusBadge" hidden></span>
+    </button>
+  </div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+text,label
+"URGENT: Your SBI YONO account will be blocked today. Update your KYC immediately at http://sbi-kyc-demo.invalid/verify",smishing
+"Dear customer, your HDFC Bank PAN card KYC is expired. Click http://hdfc-pan-demo.invalid/update within 2 hours to avoid account freeze.",smishing
+"ICICI Alert: Your netbanking is temporarily suspended due to incomplete KYC. Verify now at http://icici-kyc-demo.invalid/login",smishing
+"Axis Bank Notice: Re-verify your Aadhaar and KYC details before midnight or debit card will be blocked http://axis-kyc-demo.invalid",smishing
+"Kotak Mahindra Bank: Final warning! Complete e-KYC verification immediately using http://kotak-verify-demo.invalid/kyc",smishing
+"PNB Alert: Your savings account is on hold. Share OTP and update PAN at http://pnb-kyc-demo.invalid/secure",smishing
+"Bank of Baroda: Dear user your KYC has expired today. Click http://bob-kyc-demo.invalid to reactivate account.",smishing
+"Your Paytm Wallet is suspended! Complete mini KYC within 24 hrs at http://paytm-kyc-demo.invalid or lose balance.",smishing
+"PhonePe Security: Your UPI ID is deactivated. Re-verify PAN and bank link at http://phonepe-kyc-demo.invalid",smishing
+"Google Pay Notice: Verify your KYC documents immediately to continue UPI transfers http://gpay-kyc-demo.invalid",smishing
+"You have received a UPI collect request of Rs 4999 cashback from Flipkart. Enter your UPI PIN to receive money at http://upi-cashback-demo.invalid",smishing
+"Congratulations! Rs 8500 cashback approved on PhonePe. Accept UPI collect request and enter MPIN to credit amount.",smishing
+"Paytm Cashback Alert: You won Rs 2500 reward! Approve the UPI collect request and enter UPI PIN to claim now.",smishing
+"OLX Buyer sent Rs 12000 via Google Pay. Scan QR code or enter your UPI PIN to receive payment in your bank account.",smishing
+"Refund of Rs 1999 from Amazon pending. Click http://amazon-upi-refund-demo.invalid and enter UPI PIN to credit wallet.",smishing
+"GPay Reward: Claim your Rs 5000 scratch card cashback by approving the pending UPI collect request immediately.",smishing
+"URGENT: Your electricity power will be disconnected tonight at 9:30 PM because previous month bill was not updated. Call 9876500001 immediately.",smishing
+"BESCOM Alert: Your electricity connection will be cut tonight due to unpaid bill. Update payment at http://bescom-bill-demo.invalid",smishing
+"MSEDCL Notice: Power supply disconnected in 2 hours! Previous bill pending. Contact electricity officer or pay at http://msedcl-pay-demo.invalid",smishing
+"TATA Power Final Warning: Electricity meter will be disconnected today 10 PM. Download quick support app to verify receipt.",smishing
+"BSES Alert: Your electricity bill status shows overdue. Click http://bses-bill-demo.invalid within 1 hour to stop disconnection.",smishing
+"India Post: Your parcel could not be delivered due to incomplete address. Update address and pay Rs 25 at http://indiapost-track-demo.invalid",smishing
+"BlueDart Courier: Package held at customs warehouse. Confirm delivery address and card details at http://bluedart-fee-demo.invalid",smishing
+"DTDC Express Alert: Shipment on hold! Pay Rs 49 re-delivery fee immediately at http://dtdc-parcel-demo.invalid",smishing
+"Delhivery Notice: Your parcel ID IN88412 failed delivery. Click http://delhivery-address-demo.invalid to update PIN code and pay handling fee.",smishing
+"Speed Post Update: Item detained for invalid street address. Verify details at http://speedpost-demo.invalid within 12 hours.",smishing
+"TRAI Alert: Your mobile SIM number will be blocked in 2 hours due to illegal usage. Call our helpline or verify at http://trai-verify-demo.invalid",smishing
+"Airtel KYC Notice: Your SIM card will be deactivated today. Complete eKYC via http://airtel-sim-demo.invalid and share OTP.",smishing
+"Jio Telecom: Your number is suspended for pending KYC verification. Install support app and enter OTP to restore.",smishing
+"Income Tax Dept: Your ITR refund of Rs 18450 is approved. Submit bank account and ATM PIN at http://incometax-refund-demo.invalid",smishing
+"E-Challan Alert: Traffic fine Rs 2000 unpaid. Pay immediately at http://parivahan-challan-demo.invalid to avoid court summons.",smishing
+"FASTag Notice: Your NHAI FASTag is blacklisted due to low KYC. Update RC details at http://fastag-kyc-demo.invalid",smishing
+"EPFO Alert: Your PF withdrawal of Rs 42000 is stuck. Verify UAN password and Aadhaar OTP at http://epfo-claim-demo.invalid",smishing
+"SBI Card Security: Suspicious international transaction of Rs 24500 attempted. Share OTP with agent or cancel at http://sbicard-cancel-demo.invalid",smishing
+"HDFC Credit Card: Your reward points worth Rs 9800 expire tonight! Redeem now by entering card number and CVV at http://hdfc-points-demo.invalid",smishing
+"ICICI Reward Alert: Claim Rs 7500 festival gift voucher. Enter debit card expiry and CVV at http://icici-reward-demo.invalid",smishing
+"Dear Customer, download AnyDesk or TeamViewer and share the 9-digit code to complete your bank KYC verification urgently.",smishing
+"Alert: Your bank account was accessed from an unknown device. Confirm MPIN and OTP immediately at http://secure-bank-demo.invalid",smishing
+"Install SBI_KYC_Update.apk from http://apk-download-demo.invalid to avoid permanent netbanking suspension today.",smishing
+"Canara Bank: Your ATM debit card is blocked. Reactivate by submitting PIN and OTP at http://canara-atm-demo.invalid",smishing
+"Yes Bank Alert: Account restricted under RBI guidelines. Verify Aadhaar and PAN within 3 hours at http://yesbank-kyc-demo.invalid",smishing
+"IndusInd Bank: Urgent! Your mobile banking registration expired. Re-link UPI at http://indus-upi-demo.invalid",smishing
+"UPI Alert: Buyer initiated Rs 15000 transfer. Click link and enter your 6-digit UPI PIN to receive funds in your account.",smishing
+"IRCTC Ticket Refund: Rs 1420 refund failed. Enter debit card PIN and OTP at http://irctc-refund-demo.invalid to retry.",smishing
+"LIC Policy Bonus: Your policy maturity bonus Rs 35000 is ready. Verify PAN and bank OTP at http://lic-bonus-demo.invalid",smishing
+"FedEx India: Parcel containing restricted item seized at Mumbai airport. Contact customs officer urgently via http://fedex-customs-demo.invalid",smishing
+"BSNL Alert: Your broadband and SIM will disconnect tonight. Update KYC at http://bsnl-kyc-demo.invalid immediately.",smishing
+"Paytm Postpaid: Overdue notice! Pay immediately via http://paytm-postpaid-demo.invalid or legal action will start today.",smishing
+"RBI Notice: Your bank account is flagged for suspicious KYC mismatch. Verify details immediately at http://rbi-verify-demo.invalid",smishing
+"Your WhatsApp account is selected for verification badge. Share the 6-digit SMS OTP code to confirm ownership.",smishing
+"Mahanagar Gas Alert: PNG gas connection will be cut tonight at 8 PM for non-payment. Call officer or click http://mgl-pay-demo.invalid",smishing
+"HDFC NetBanking: Unusual login from Delhi. If not you, cancel immediately using http://hdfc-alert-demo.invalid and enter PIN.",smishing
+"Flipkart Big Billion Winner! Pay Rs 499 shipping via UPI collect request to claim your free LED TV.",smishing
+"Swiggy Partner Alert: Update bank KYC today to avoid payout hold at http://swiggy-kyc-demo.invalid",smishing
+"Aadhaar Card Update: UIDAI mandatory biometric re-verification required within 24h at http://uidai-demo.invalid",smishing
+"CONGRATULATIONS! You won Rs 25,00,000 in KBC Lucky Draw! Call Mr Sharma on 9876500002 to claim your prize!",spam
+"Instant Personal Loan up to Rs 10 Lakh with ZERO CIBIL check and 0% interest! Apply in 2 mins at http://loan-offer-demo.invalid",spam
+"Part-time Work From Home! Earn Rs 3000 to Rs 8000 daily by liking YouTube videos. Join Telegram group now!",spam
+"FREE Rs 2000 Welcome Bonus on Royal Rummy! Play now and win Rs 50,000 daily. Download app today!",spam
+"Guaranteed 200% stock market intraday tips! Join our SEBI-registered VIP WhatsApp group for sure-shot calls.",spam
+"Limited Time Festive Offer: Flat 85% OFF on branded smartwatches! Today only! Shop at http://watch-sale-demo.invalid",spam
+"You are pre-approved for a Lifetime Free Credit Card with Rs 5 Lakh limit! Reply YES to activate immediately.",spam
+"Earn Rs 15000 weekly doing simple Amazon product review tasks from home. Message on WhatsApp now!",spam
+"Double your money in 7 days with our automated crypto trading bot! Minimum deposit Rs 5000 only.",spam
+"Mega Lottery Winner! Your mobile number won a brand new car. Reply WIN to claim your bumper prize.",spam
+"Special Discount: Buy 1 Get 3 Free on ethnic wear collection this weekend only. Hurry, stocks running out!",spam
+"Pre-approved Gold Loan at lowest interest 0.5% per month! Zero processing fee today. Call 9876500003.",spam
+"Win iPhone 16 Pro Max FREE! Spin the lucky wheel at http://lucky-spin-demo.invalid before offer expires tonight!",spam
+"Exclusive VIP Casino Bonus: Get 500% deposit match right now! Limited seats available, join today.",spam
+"Looking for extra income? Earn Rs 5000 per day with zero investment from your phone. Contact HR now.",spam
+"Flash Sale! AirPods Pro replica at Rs 499 only with free cash on delivery. Order before midnight!",spam
+"Get a free Jio 1 Year Recharge worth Rs 2999! Forward this message to 10 friends and click http://free-recharge-demo.invalid",spam
+"Your loan of Rs 3,00,000 is ready for instant disbursal! No documents needed, click http://fast-cash-demo.invalid",spam
+"Hot stock tip: Buy XYZ Pharma tomorrow morning for guaranteed 40% upper circuit profit!",spam
+"Congratulations! Your email ID was picked for Rs 10 Lakh reward voucher. Reply CLAIM today.",spam
+"Get instant approval on Rs 2 Lakh payday loan in 5 minutes! 100% online, zero paperwork.",spam
+"FREE Netflix 1-year subscription giveaway! Sign up now at http://free-ott-demo.invalid while slots last.",spam
+"Huge Clearance Sale: Branded running shoes starting Rs 399 only! Shop now before stock ends.",spam
+"Trade Forex and earn guaranteed Rs 20000 monthly passive income! Join our free webinar today.",spam
+"You have been chosen for an exclusive credit limit boost to Rs 8,00,000! Claim now with zero fee.",spam
+"Unclaimed bonus points worth Rs 4500 waiting in your shopping wallet! Redeem today at http://bonus-mall-demo.invalid",spam
+"Work 2 hours daily from home and earn Rs 45000/month doing data entry! Limited vacancies, apply now.",spam
+"Lucky Draw Alert: Your mobile number won Rs 50,000 shopping voucher! Reply CLAIM123 now.",spam
+"Zero down payment on brand new scooter! Festive bonanza offer valid till Sunday only.",spam
+"Guaranteed IPL match prediction tips! Join our paid channel for 100% winning accuracy.",spam
+"Rs. 1,250.00 debited from A/c XX4821 on 27-11-26 via UPI Ref 6321894012. Avl Bal Rs. 24,530.50. -HDFC Bank",ham
+"Dear Customer, your SBI A/c XXXXX6712 is credited with Rs. 15,000.00 on 27-11-26 by NEFT Ref AX8812. -SBI",ham
+"849201 is your OTP for HDFC Bank NetBanking login. OTP is valid for 5 mins. Do NOT share OTP with anyone.",ham
+"Your UPI transaction of Rs. 320.00 to Swiggy on ICICI Bank A/c XX9011 is successful. Ref No 4129873301.",ham
+"Your OTP for Paytm login is 519204. Never share this OTP with anyone including Paytm staff.",ham
+"Rs. 649.00 spent on ICICI Credit Card XX3304 at BigBasket on 27-11-26. Available limit Rs. 85,351.00.",ham
+"Dear SBI User, if you have not done this transaction of Rs 500, call 1800112211 or visit https://www.onlinesbi.sbi/ to block card.",ham
+"HDFC Bank: Your monthly e-statement for Nov 2026 is ready. View safely on NetBanking at https://www.hdfcbank.com/.",ham
+"ICICI Bank: Thank you for your payment of Rs. 4,200.00 towards Credit Card XX3304. Check details at https://www.icicibank.com/.",ham
+"Paytm: Rs. 180.00 paid to Metro Rail from Paytm UPI. Ref 991204112. Help: https://paytm.com/",ham
+"PhonePe: Paid Rs. 250 to Sharma Kirana Store via UPI. Transaction ID T261127103011.",ham
+"Your Axis Bank A/c XX1102 is debited with INR 999.00 on 27-11-26. Info: UPI/Zomato. Avl Bal INR 12,410.00.",ham
+"Kotak Bank: INR 50,000.00 salary credited to A/c XX7719 on 27-11-26. Available balance is INR 68,200.00.",ham
+"Airtel: Your recharge of Rs. 299 is successful! Enjoy unlimited calls and 1.5GB/day for 28 days.",ham
+"Jio: Thank you for recharging Rs. 666 on 98XXXXXX12. Plan validity is 84 days.",ham
+"BESCOM: Thank you! Your electricity bill payment of Rs. 1,420 for Account ID 441902 has been received.",ham
+"India Post: Article EH441298102IN booked at Bengaluru GPO. Track safely at https://www.indiapost.gov.in/",ham
+"BlueDart: Your shipment AWB 7721094412 is out for delivery today. Share delivery code 4102 with the courier executive.",ham
+"Amazon: Your order #402-8819201 for USB-C Cable will be delivered today between 2 PM and 5 PM.",ham
+"Flipkart: Your order OD331092811 is packed and will be dispatched shortly. Track in the Flipkart app.",ham
+"IRCTC: Ticket booked! PNR 4512908812 Train 12007 Shatabdi Exp 28-11-26 Coach C4 Seat 22.",ham
+"IndiGo: Web check-in is open for your flight 6E-412 BLR to DEL tomorrow at 07:15 AM.",ham
+"Swiggy: Rahul has picked up your order from MTR and is on the way. Estimated arrival in 18 mins.",ham
+"Zomato: Your order from Empire Restaurant is delivered. Enjoy your meal!",ham
+"410982 is your Aadhaar verification OTP. Do not share this OTP with anyone. -UIDAI",ham
+"EPFO: Your monthly PF contribution of Rs. 3,600 for Nov 2026 has been credited to your passbook.",ham
+"Income Tax India: Your ITR for AY 2026-27 has been processed. Check status by logging into https://www.incometax.gov.in/",ham
+"SBI Alert: Dear Customer, your Fixed Deposit XX9912 of Rs. 1,00,000 has been auto-renewed for 1 year.",ham
+"Your FASTag wallet balance is low (Rs. 95). Please recharge via your bank app before your next highway trip.",ham
+"Hey, are we still meeting at 6 PM near Indiranagar metro station?",ham
+"Mom asked to pick up milk and bread on the way home from office.",ham
+"Reminder: Hackathon pitch rehearsal starts at 4:00 PM in Lab 3. Bring your laptop charger.",ham
+"Can you send me the slides PDF on WhatsApp once you reach home?",ham
+"Happy birthday! Wishing you a great year ahead, let's catch up this weekend.",ham
+"Doctor appointment confirmed with Dr. Mehta at Apollo Clinic tomorrow at 11:00 AM.",ham
+"Your cab KA01AB1234 has arrived at the pickup point. Share PIN 7412 with the driver.",ham
+"BookMyShow: Your 2 tickets for 7:30 PM show at PVR Koramangala are confirmed. Booking ID BM99120.",ham
+"Dear Customer, Rs. 2,500.00 ATM cash withdrawal on SBI Card XX1120 at MG Road ATM. Not you? Call 1800112211.",ham
+"629104 is your One Time Password for Amazon Pay transaction of Rs. 799. Do not share it with anybody.",ham
+"Your mutual fund SIP of Rs. 5,000 in Nifty 50 Index Fund has been processed for 27-11-2026.",ham
+"LIC: Premium payment of Rs. 12,400 for Policy No 881209311 received with thanks.",ham
+"Good morning! Traffic is heavy on Outer Ring Road today, leave 15 mins early.",ham
+"Please review the pull request when you get a free minute after lunch.",ham
+"Your BigBasket order will arrive between 7 AM and 9 AM tomorrow morning.",ham
+"Thank you for visiting Reliance Digital. Your e-invoice #RD99102 is sent to your registered email.",ham
+"PNB: Cheque No 441209 for Rs. 18,500 cleared in your A/c XX5501 on 27-11-26.",ham
+"Axis Bank: Reminder - Your credit card bill of Rs. 6,120 is due on 05-12-26. Pay via Axis Mobile app.",ham
+"Kotak: Your debit card XX8821 international usage has been disabled as per your app settings.",ham
+"Google: Your verification code is G-819204. Never share this code with anyone.",ham
+"Microsoft account security code: 391042. If you didn't request this, ignore this message.",ham
+"Hi, I transferred Rs 1500 to your GPay for yesterday's dinner split. Please check!",ham
+"Class cancelled today due to rain, next lecture is on Monday morning at 9 AM.",ham
+"Train 12627 Karnataka Express is running on time and will arrive at Platform 4.",ham
+"Paytm FASTag: Rs. 65 toll deducted at Electronic City Toll Plaza on 27-11-26. Bal: Rs. 415.",ham
+"Your gas cylinder booking #882104 with Indane Gas is confirmed. Delivery expected in 2 days.",ham
+"Your library book 'Designing Data-Intensive Applications' is due for return on 30-11-26.",ham
+"Canara Bank: INR 3,200.00 credited to A/c XX9901 via IMPS Ref 261199120. Avl Bal INR 19,840.00.",ham
+"Yes Bank: Your IMPS transfer of Rs. 7,000.00 to Priya Nair succeeded. Ref 55102938.",ham
+"UPI mandate executed: Rs. 199.00 paid towards Spotify India subscription on HDFC Bank A/c XX4821.",ham
+"Razorpay: Payment of Rs. 1,499.00 to GeeksforGeeks was successful. Receipt sent to your email.",ham
+"Your Passport application file BL10799120426 has been dispatched via Speed Post.",ham
+"Tata 1mg: Your medicine order #MG99120 has been shipped and will arrive tomorrow.",ham
+"Reminder: Submit the hackathon project abstract before 11:59 PM tonight.",ham
+"See you at the cafeteria in 10 minutes!",ham
+"Official update: Check your SBI branch hours and holiday list anytime at https://www.sbi.co.in/.",ham

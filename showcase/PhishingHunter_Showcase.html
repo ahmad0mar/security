@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PhishingHunter Showcase (25 Screenshots)</title>
+<style>
+body{background:#1a1918;color:#f2efe9;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;max-width:1050px;margin:0 auto;padding:24px;line-height:1.5}
+h1,h2,h3{color:#d97757;border-bottom:1px solid #3d3832;padding-bottom:4px}
+figure{margin:14px 0 24px;padding:10px;border:1px solid #6b645a;background:#22201e}
+figure img{max-width:100%;height:auto;display:block;border:1px solid #3d3832}
+figcaption{margin-top:6px;color:#c4beb3;font-size:13px}
+code{background:#2b2825;padding:1px 5px;color:#d97757}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #6b645a;padding:8px;text-align:left;font-size:13px}
+th{background:#2b2825;color:#d97757}
+@media print{body{background:#fff;color:#1a1917}figure{break-inside:avoid;background:#faf9f5}}
+</style></head><body>
+<h1>PhishingHunter &amp; Kitsune Guard — Detailed 25-Screenshot Showcase &amp; Feature Guide</h1>
+<p>This visual guide walks through every part of <strong>PhishingHunter v2.1</strong> and its <strong>Kitsune Guard</strong> security companion across <strong>25 live screenshots</strong>, organized by workspace:</p>
+<p>1. <strong>Part I — Web Threat Workbench</strong> (<code>10</code> screenshots: <code>1–10</code>)</p>
+<p>2. <strong>Part II — Chrome Extension Popup</strong> (<code>5</code> screenshots: <code>11–15</code>)</p>
+<p>3. <strong>Part III — Floating Kitsune Guard Fox &amp; Sprite Reactions</strong> (<code>8</code> screenshots: <code>16–23</code>)</p>
+<p>4. <strong>Part IV — Transcript Chat Windows</strong> (<code>2</code> screenshots: <code>24–25</code>)</p>
+<hr>
+<h2>Part I — Web Threat Workbench (`http://localhost:5000/`)</h2>
+<p>The standalone browser workbench pairs a CLI-inspired dark/light interface with a <strong>6-layer Flask detection API</strong>, <strong>Explainable AI</strong>, and <strong>live session tracking</strong>.</p>
+<h3>1. Fresh Workbench, Empty State &amp; `X-API-Key` Config Drawer</h3>
+<p>At startup, the top <code>┌─ KITSUNE GUARD ─┐</code> banner displays your pixel fox sprite inside an orange square frame alongside live backend health (<code>Online · 6 layers</code>), model accuracy (<code>97.1%</code>), API-key status (<code>Key: Open</code> or <code>Configured</code>), theme toggle, and session counters. Clicking <code>[ API Key ]</code> reveals the collapsible <code>X-API-Key</code> configuration bar when <code>PH_API_KEY</code> protection is enabled on the server.</p>
+<figure><img src="images/shot_sc16_workbench_empty_apikey.png" alt="01 - Workbench Empty State &amp; API Key Drawer"><figcaption>01 - Workbench Empty State &amp; API Key Drawer</figcaption></figure>
+<hr>
+<h3>2. High-Risk Lookalike URL Transcript (Dark Theme Default)</h3>
+<p>Pasting a link (or clicking a quick preset like <strong>SBI KYC Spoof</strong>) produces a structured transcript output rather than rounded cards: <code>● Analyzing URL</code>, indented <code>└ Verdict</code> and <code>└ Summary</code> lines, a monochrome-safe <strong>text risk bar</strong> (<code>RISK [█████████-] 88% HIGH</code>), an explicit impersonation callout, terminal-key export/feedback buttons (<code>[ Copy .md ]</code>, <code>[ Download .md ]</code>), and the fox sprite reacting immediately (<code>shocked</code>).</p>
+<figure><img src="images/shot_term1_workbench_dark.png" alt="02 - Workbench URL Threat Scan Dark Theme"><figcaption>02 - Workbench URL Threat Scan Dark Theme</figcaption></figure>
+<hr>
+<h3>3. Light Theme &amp; Keyboard Shortcuts Panel (`?`)</h3>
+<p>Pressing <code>Alt+T</code> (or clicking <code>[ Theme: Light ]</code>) switches to warm paper <code>#FAF9F5</code> with high-contrast burnt orange <code>#B5542F</code>. Pressing <code>?</code> (or clicking <code>? for shortcuts</code> in the bottom footer) opens the boxed <code>┌─ SHORTCUTS ─┐</code> reference panel listing <code>Ctrl+Enter</code>, <code>Alt+T</code>, <code>Ctrl+Shift+H</code>, <code>Shift+0</code>, <code>?</code>, and <code>Esc</code>.</p>
+<figure><img src="images/shot_term1_workbench_light.png" alt="03 - Workbench Light Theme &amp; Keyboard Shortcuts"><figcaption>03 - Workbench Light Theme &amp; Keyboard Shortcuts</figcaption></figure>
+<hr>
+<h3>4. Official Domain Verification (`SAFE` Verdict)</h3>
+<p>Verified official bank websites like <code>https://www.hdfcbank.com/</code> clear threat thresholds cleanly (<code>SAFE · 15%</code>), lighting up the green risk bar and green <code>[✓] PASS:</code> signals while storing the check inside the right-hand <strong>Session Ledger</strong>.</p>
+<figure><img src="images/shot_sc17_workbench_safe_url.png" alt="04 - Official Domain Safe Verdict"><figcaption>04 - Official Domain Safe Verdict</figcaption></figure>
+<hr>
+<h3>5. Detection Signals &amp; Explainable AI Log-Odds Attribution (`/explain_url`)</h3>
+<p>Every rule hit prints one per line with text prefixes (<code>[!] RISK:</code>, <code>[✓] PASS:</code>, <code>[i] NOTE:</code>) so status is never conveyed by colour alone. Below it, the XAI box displays the exact logistic-regression feature weights driving the prediction toward phishing (<code>+</code> red) or legitimate (<code>-</code> green).</p>
+<figure><img src="images/shot_term5_workbench_xai_layers.png" alt="05 - Prefixed Signals &amp; XAI Attribution"><figcaption>05 - Prefixed Signals &amp; XAI Attribution</figcaption></figure>
+<hr>
+<h3>6. Multi-Layer Detection Matrix &amp; Recommended Actions</h3>
+<p>Scrolling further reveals the lexical URL telemetry chips (<code>host_entropy</code>, <code>n_hyphens_host</code>, <code>suspicious_words</code>, etc.), individual layer risk percentages (<code>Basic Validation</code>, <code>Feature Analysis</code>, <code>Content Analysis</code>, <code>ML Classification</code>), ensemble consensus, and remediation advice (including India&#x27;s <strong>1930</strong> National Cybercrime Helpline notice for active threats).</p>
+<figure><img src="images/shot_sc20_workbench_layers_matrix.png" alt="06 - Multi-Layer Matrix &amp; Lexical Breakdown"><figcaption>06 - Multi-Layer Matrix &amp; Lexical Breakdown</figcaption></figure>
+<hr>
+<h3>7. SMS / Smishing Fusion Analyzer (`[ SMS ]` Tab)</h3>
+<p>Detects urgent KYC suspension threats, electricity disconnect scares, OTP/PAN phishing text, and fake UPI collect lures while automatically extracting embedded URLs for joint ML + lookalike scoring (<code>CRITICAL 100%</code>).</p>
+<figure><img src="images/shot_sc18_workbench_sms_scan.png" alt="07 - SMS Smishing Transcript"><figcaption>07 - SMS Smishing Transcript</figcaption></figure>
+<hr>
+<h3>8. Email Phishing Inspection (`[ Email ]` Tab)</h3>
+<p>Checks <strong>Sender address</strong>, <strong>Subject line</strong>, and <strong>Email body</strong> together against domain suspicion checks, urgency/credential-harvesting heuristics, and ML text patterns (<code>54% HIGH</code>).</p>
+<figure><img src="images/shot_sc19_workbench_email_scan.png" alt="08 - Email Check Transcript"><figcaption>08 - Email Check Transcript</figcaption></figure>
+<hr>
+<h3>9. Indian Bank Brand Lookalike Radar (`[ Radar ]` Tab)</h3>
+<p>Typing a protected brand keyword (e.g. <code>sbi</code>, <code>hdfc</code>, <code>phonepe</code>, <code>paytm</code>) lists its official verified domains alongside <strong>51+ typosquat &amp; Unicode homoglyph permutations</strong> (<code>sbl.co.in</code>, Cyrillic character swaps, combosquats) so defenders can spot impersonations proactively.</p>
+<figure><img src="images/shot_term6_workbench_radar.png" alt="09 - Brand Lookalike Radar Output"><figcaption>09 - Brand Lookalike Radar Output</figcaption></figure>
+<hr>
+<h3>10. Workbench Terminal Chat Drawer (`[ Ask Kitsune ]`)</h3>
+<p>Clicking <code>[ Ask Kitsune ]</code>, pressing <code>Ctrl+Shift+H</code>, or clicking the square floating pixel fox opens the live command drawer (<code>get report</code>, <code>explain</code>, <code>test &lt;url&gt;</code>, <code>sms &lt;text&gt;</code>, <code>lookalike &lt;domain&gt;</code>, <code>health</code>) formatted as a strict CLI transcript with a bottom server/theme footer.</p>
+<figure><img src="images/shot_term4_workbench_chat_dark.png" alt="10 - Workbench Transcript Chat Drawer"><figcaption>10 - Workbench Transcript Chat Drawer</figcaption></figure>
+<hr>
+<h2>Part II — Chrome Extension Popup</h2>
+<p>All extension popup tabs live inside a single square, flat, monospace popup (<code>popup.css</code> + <code>popup.html</code>) with a <code>[ Theme: Dark / Light ]</code> switcher and your pixel fox badge.</p>
+<h3>11. Active Tab Scan &amp; Built-in SMS Checker (Dark Default)</h3>
+<p>Shows real-time protection toggle status, safely handles non-HTTP system/extension tabs, and embeds an offline-safe SMS scanner printing <code>● [!] CRITICAL (SMISHING)</code>, <code>RISK [██████████]</code>, extracted links (<code>└ Links found:</code>), and <code>[!] RISK:</code> lines.</p>
+<figure><img src="images/shot_term2_popup_dark.png" alt="11 - Extension Popup Scan &amp; SMS Check"><figcaption>11 - Extension Popup Scan &amp; SMS Check</figcaption></figure>
+<hr>
+<h3>12. Popup Email Analysis Tab (`[ EMAIL ]`)</h3>
+<p>Allows scanning suspicious emails directly from any open webmail tab (<code>[ Grab Page Email ]</code>), quick pattern checks (<code>[ Quick Check ]</code>), or full AI email inspection (<code>[ Analyze Email ]</code>), with clean error diagnostics when an endpoint check fails.</p>
+<figure><img src="images/shot_sc21_popup_email_tab.png" alt="12 - Extension Popup Email Tab"><figcaption>12 - Extension Popup Email Tab</figcaption></figure>
+<hr>
+<h3>13. Popup Session Stats &amp; History (`[ HISTORY ]`)</h3>
+<p>Summarizes <strong>Total Scans</strong>, <strong>Threats Blocked</strong>, <strong>Safe Sites</strong>, <strong>Last Scan</strong>, and per-URL / per-Email inspection history cards.</p>
+<figure><img src="images/shot_term7_popup_history.png" alt="13 - Extension Popup History Tab"><figcaption>13 - Extension Popup History Tab</figcaption></figure>
+<hr>
+<h3>14. Popup Settings &amp; `X-API-Key` Management (Light Theme)</h3>
+<p>Lets users configure and verify their local <code>PH_API_KEY</code>, toggle <strong>Show Floating Kitsune Companion</strong>, switch light/dark popup themes, and control real-time scanning, download checks, and alert notifications using crisp square toggles.</p>
+<figure><img src="images/shot_term2_popup_settings_light.png" alt="14 - Extension Popup Settings Light Theme"><figcaption>14 - Extension Popup Settings Light Theme</figcaption></figure>
+<hr>
+<h3>15. Popup Help &amp; Shortcuts (`[ HELP ]`)</h3>
+<p>Built-in quick reference explaining <code>Shift+0</code> in-page inspection, fox menu controls, and version metadata.</p>
+<figure><img src="images/shot_sc22_popup_help_tab.png" alt="15 - Extension Popup Help Tab"><figcaption>15 - Extension Popup Help Tab</figcaption></figure>
+<hr>
+<h2>Part III — Floating Kitsune Guard Fox &amp; Sprite Overlay (On Any Webpage)</h2>
+<p>Injected inside an isolated <strong>Shadow DOM</strong>, the floating pixel fox replaces older SVG artwork with <strong>22 <code>96x96</code> pixel sprites</strong>, a <strong>single 60ms master timer loop</strong> (paused on hidden tabs), open-eye blinking, 2-minute sleep/wake, props, <code>aria-live</code> announcements, and strict state priorities.</p>
+<h3>16. Square Fox Frame &amp; Terminal Quick Menu</h3>
+<p>Clicking (or <code>Tab</code> + <code>Enter</code>/<code>Space</code> — triggering the <code>hop1 -&gt; hop2 -&gt; hop3</code> bounce) opens the bordered square menu with a small square pointer, integer sizes (<code>[48px]</code>, <code>[96px]</code>, <code>[192px]</code>), <code>[ Reduce motion: OFF ]</code>, <code>[D]</code>/<code>[L]</code> theme switcher, <code>[ Auto hover ]</code>, <strong>Test mode</strong>, and <code>[ Open chat ]</code>.</p>
+<figure><img src="images/shot_term3_fox_menu_dark.png" alt="16 - Floating Kitsune Quick Menu"><figcaption>16 - Floating Kitsune Quick Menu</figcaption></figure>
+<hr>
+<h3>17. `Shift+0` Inspect Mode Transcript (`shocked` + `!` Alert Bubble)</h3>
+<p>Activating Inspect Mode swaps the cursor to a crosshair. Clicking any webpage link blocks navigation, sends <strong>only the URL</strong> to the local engine, moves the fox beside the link, and prints the transcript verdict + <code>[ Open anyway ]</code> / <code>[ Block ]</code> keys.</p>
+<figure><img src="images/shot_term3_fox_verdict_dark.png" alt="17 - Inspect Mode Verdict &amp; Shocked Prop"><figcaption>17 - Inspect Mode Verdict &amp; Shocked Prop</figcaption></figure>
+<hr>
+<h3>18. Permission-Style Numbered Confirmation Prompt</h3>
+<p>Clicking <code>[ Open anyway ]</code> on a risky link replaces native browser <code>confirm()</code> popups with a boxed keyboard menu (<code>❯ 1. No, keep it blocked</code> default, <code>2. Open once</code>, <code>3. Copy link instead</code>), navigable with <code>ArrowUp</code>/<code>ArrowDown</code>, <code>1</code>/<code>2</code>/<code>3</code>, <code>Enter</code>, and <code>Esc</code>.</p>
+<figure><img src="images/shot_term3_fox_confirm_dark.png" alt="18 - Boxed Keyboard Confirmation Prompt"><figcaption>18 - Boxed Keyboard Confirmation Prompt</figcaption></figure>
+<hr>
+<h3>19. Inspect Mode Idle Pose (`alert` + `magnifier` Prop)</h3>
+<p>Shown when <code>Shift+0</code> Inspect Mode is active and ready for the user to click a link (<code>32px</code> magnifier positioned beside the front paw via <code>PROP_OFFSETS</code>).</p>
+<figure><img src="images/shot_sprites_inspect.png" alt="19 - Kitsune Inspect Alert + Magnifier"><figcaption>19 - Kitsune Inspect Alert + Magnifier</figcaption></figure>
+<hr>
+<h3>20. Warning Reaction (`worried` + `bubble_question` Prop)</h3>
+<p>Triggered on moderate suspicion (<code>SUSPICIOUS</code>), showing worried open eyes (which continue blinking naturally) and the <code>?</code> thought bubble above and right of the head.</p>
+<figure><img src="images/shot_sc23_fox_warning_test.png" alt="20 - Kitsune Warning Worried + Question Prop"><figcaption>20 - Kitsune Warning Worried + Question Prop</figcaption></figure>
+<hr>
+<h3>21. Danger Reaction (`shocked` + `bubble_alert` Prop + Micro-Shake)</h3>
+<p>Triggered on high/critical verdicts (<code>&gt;= 80%</code> risk or confirmed lookalike), playing a non-flashing <code>360ms</code> micro-shake (disabled under Reduce Motion) alongside the <code>!</code> alert prop and <code>aria-live</code> announcement.</p>
+<figure><img src="images/shot_sc24_fox_danger_shake.png" alt="21 - Kitsune Danger Test Mode Reaction"><figcaption>21 - Kitsune Danger Test Mode Reaction</figcaption></figure>
+<hr>
+<h3>22. 2-Minute Inactivity Sleep (`sleep` + `zzz` Prop) &amp; Wake</h3>
+<p>After 2 minutes without interaction, idle bobbing pauses and Kitsune curls up to sleep with the <code>zzz</code> prop. Moving the mouse near the fox or clicking wakes it with a <code>yawn</code> back to <code>idle</code>.</p>
+<figure><img src="images/shot_sprites_sleep.png" alt="22 - Kitsune Sleep State + Zzz Prop"><figcaption>22 - Kitsune Sleep State + Zzz Prop</figcaption></figure>
+<hr>
+<h3>23. Offline / Unreachable (`dizzy`) &amp; Dragging (`hang`) Reactions</h3>
+<p>When the backend is stopped (<code>offline</code>), Kitsune shows <code>dizzy</code> + <code>&quot;I can&#x27;t reach my brain&quot;</code>. While dragging (<code>dragging</code>, highest priority in <code>STATE_PRIORITY</code>), it switches to <code>hang</code> and persists its dropped <code>(x, y)</code> coordinates in <code>chrome.storage.local</code>.</p>
+<figure><img src="images/shot_sprites_offline.png" alt="23a - Offline State Dizzy"><figcaption>23a - Offline State Dizzy</figcaption></figure>
+<figure><img src="images/shot_sc25_fox_drag_hang.png" alt="23b - Dragging State Hang"><figcaption>23b - Dragging State Hang</figcaption></figure>
+<hr>
+<h2>Part IV — Overlay Secondary Chat &amp; System Architecture Highlights</h2>
+<h3>24. In-Page Overlay Transcript Chat Window</h3>
+<p>Opened from <code>[ Open chat ]</code> right on any webpage — supports <code>get report</code>, <code>explain</code>, <code>lookalike &lt;domain&gt;</code>, <code>sms &lt;text&gt;</code>, <code>test &lt;url&gt;</code>, and <code>health</code> in the same CLI <code>&gt;</code> / <code>●</code> / <code>└</code> transcript layout as the Workbench drawer.</p>
+<figure><img src="images/shot_term4_ext_chat_dark.png" alt="24 - Extension Overlay Secondary Transcript Chat"><figcaption>24 - Extension Overlay Secondary Transcript Chat</figcaption></figure>
+<hr>
+<h3>25. End-to-End Flow Verification Summary (`[ HELP ]` &amp; Telemetry Overview)</h3>
+<p>Combined with <strong>Screenshot 1</strong>–<strong>24</strong>, the <strong>Test mode (<code>2s</code> per state)</strong> reaction cycle visually demonstrates every state reaction back-to-back without needing manual triggers, while backend security tests verify <code>X-API-Key</code> isolation on <code>/check</code>, <code>/explain_url</code>, <code>/analyze_sms</code>, <code>/analyze_email</code>, and <code>/lookalike_check</code>.</p>
+<hr>
+<h2>Quick Feature Matrix: What PhishingHunter Can Do</h2>
+<table><tbody>
+<tr><th>Capability</th><th>Where to Access</th><th>What It Does</th></tr>
+<tr><td>**6-Layer URL &amp; Webpage Scan**</td><td>Workbench `[ URL ]`, Popup `[ SCAN ]`, Kitsune `[ Check page ]`</td><td>Scores URLs (`0–100%`) using lexical heuristics, SSL/DNS checks, HTML/content rules, and an ensemble ML classifier</td></tr>
+<tr><td>**Explainable AI (`XAI`)**</td><td>Automatically in Workbench URL scans &amp; Kitsune `[ Details ]`</td><td>Displays exact log-odds weight (`+` risk / `-` safe) for every URL token and lexical signal</td></tr>
+<tr><td>**Indian Bank Lookalike Radar**</td><td>Workbench `[ Radar ]`, Chat `lookalike &lt;brand&gt;`</td><td>Detects homoglyphs (`sbl.co.in`), Cyrillic spoofs, and combosquatting across major Indian banks &amp; UPI brands (`51+` variants)</td></tr>
+<tr><td>**SMS &amp; Smishing Scanner**</td><td>Workbench `[ SMS ]`, Popup SMS box, Chat `sms &lt;text&gt;`</td><td>Flags urgent KYC freeze, power-cut scams, OTP harvesting, and extracts embedded URLs for joint analysis</td></tr>
+<tr><td>**Email Phishing Analyzer**</td><td>Workbench `[ Email ]`, Popup `[ EMAIL ]` tab</td><td>Evaluates sender domain anomalies, urgency subjects, social-engineering copy, and risky links</td></tr>
+<tr><td>**`Shift+0` Link Inspect Shield**</td><td>Press `Shift+0` on any webpage or Kitsune `[ Inspect Shift+0 ]`</td><td>Intercepts link clicks **before navigation**, checks only the URL, offers `[ Block ]` strike-through or safe `1/2/3` confirmation</td></tr>
+<tr><td>**Interactive Transcript Chat**</td><td>Workbench `[ Ask Kitsune ]` (`Ctrl+Shift+H`) &amp; Overlay `[ Open chat ]`</td><td>Conversational CLI command runner (`test`, `sms`, `lookalike`, `get report`, `explain`, `health`) + Markdown `.md` export</td></tr>
+<tr><td>**Accessible Pixel Companion**</td><td>Floating Kitsune Fox on webpages</td><td>22 sprites, open-eye blinking, 2m sleep/wake, props, **2s-per-state Test mode**, `48/96/192` integer sizes, `aria-live`, **Reduce Motion**</td></tr>
+</tbody></table>
+</body></html>
