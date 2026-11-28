@@ -77,6 +77,7 @@
     hidden: false,
     inspectKeepChecking: false,
     autoMode: false,
+    autoPageScan: true,
     theme: 'dark',
     reduceMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   };
@@ -121,6 +122,10 @@
     demoStepIndex: 0,
     demoNextAt: 0,
     lastRecord: null,
+    headNotice: null, // { text: string, tone: 'scanning'|'safe'|'warning'|'danger'|'offline', url: string }
+    headNoticeDismissedUrl: '',
+    lastAutoScannedUrl: '',
+    autoPageTimer: null,
     chatLog: [],
     dragging: false,
     dragStart: null,
@@ -406,21 +411,83 @@
       z-index: 3;
     }
 
-    .offline-note {
+    .head-note {
       position: absolute;
-      left: 50%;
-      bottom: calc(100% + 4px);
-      transform: translateX(-50%);
+      right: 0;
+      bottom: calc(100% + 6px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 240px;
       white-space: nowrap;
-      background: var(--surface);
-      border: 1px solid var(--danger);
-      padding: 2px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 6px 3px 9px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--danger);
-      pointer-events: none;
+      color: var(--text);
+      pointer-events: auto;
       z-index: 4;
+      animation: kitsuneNotePop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .head-note[data-tone="scanning"] { border-color: var(--accent); color: var(--text); }
+    .head-note[data-tone="safe"] { background: var(--bg); border-color: var(--safe); color: var(--safe); }
+    .head-note[data-tone="warning"] { background: var(--bg); border-color: var(--warn); color: var(--warn); }
+    .head-note[data-tone="danger"],
+    .head-note[data-tone="offline"] { background: var(--bg); border-color: var(--danger); color: var(--danger); }
+    .head-note-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .head-note[data-tone="scanning"] .head-note-dot {
+      background: var(--accent);
+      animation: kitsuneDotPulse 1s ease-in-out infinite;
+    }
+    .head-note-open {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 196px;
+      text-align: left;
+    }
+    .head-note-open:hover { text-decoration: underline; }
+    .head-note-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1;
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .head-note-close:hover { color: var(--text); background: var(--surface); }
+
+    @keyframes kitsuneNotePop {
+      from { opacity: 0; transform: translateY(4px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes kitsuneDotPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
     }
 
     .sr-live {
@@ -977,7 +1044,25 @@
   const moodDot = el('span', { className: 'mood-dot', hidden: true });
   petBtn.append(mascotSlot, miniLabel, moodDot);
 
-  const offlineNote = el('div', { className: 'offline-note', textContent: "I can't reach my brain", hidden: true });
+  const headNoteOpenBtn = el('button', {
+    type: 'button',
+    className: 'head-note-open',
+    title: 'Click to view scan details',
+    textContent: '',
+  });
+  const headNoteDot = el('span', { className: 'head-note-dot', 'aria-hidden': 'true' });
+  const headNoteCloseBtn = el('button', {
+    type: 'button',
+    className: 'head-note-close',
+    title: 'Dismiss notification',
+    'aria-label': 'Dismiss notification',
+    textContent: '×',
+  });
+  const headNoteEl = el(
+    'div',
+    { className: 'head-note', role: 'status', 'aria-live': 'polite', hidden: true },
+    [headNoteDot, headNoteOpenBtn, headNoteCloseBtn]
+  );
 
   const bubblePointer = el('div', { className: 'bubble-pointer', 'aria-hidden': 'true' });
   const bubbleContentHost = el('div', { className: 'bubble-inner' });
@@ -996,7 +1081,7 @@
   const autoBadge = el('div', { className: 'auto-badge', role: 'status', 'aria-live': 'polite', hidden: true });
   const srLive = el('div', { className: 'sr-live', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
 
-  wrap.append(petBtn, offlineNote, bubble);
+  wrap.append(petBtn, headNoteEl, bubble);
   shadow.append(hoverRing, autoBadge, srLive, wrap);
 
   function mountHost() {
@@ -1032,6 +1117,12 @@
     const { x, y } = clampPosition(rawX, rawY);
     wrap.style.left = `${x}px`;
     wrap.style.top = `${y}px`;
+    const alignRight = x > window.innerWidth / 2;
+    const placeAbove = y >= 46;
+    headNoteEl.style.left = alignRight ? 'auto' : '0px';
+    headNoteEl.style.right = alignRight ? '0px' : 'auto';
+    headNoteEl.style.bottom = placeAbove ? 'calc(100% + 6px)' : 'auto';
+    headNoteEl.style.top = placeAbove ? 'auto' : 'calc(100% + 6px)';
     positionBubble(x, y);
   }
 
@@ -1355,7 +1446,11 @@
     state.foxState = nextState;
     wrap.dataset.state = nextState;
     moodDot.hidden = true;
-    offlineNote.hidden = nextState !== 'offline';
+    if (nextState === 'offline') {
+      setHeadNotice(note || "I can't reach my brain", 'offline', window.location.href);
+    } else {
+      syncHeadNotice();
+    }
 
     let srText = '';
     if (nextState === 'dragging') {
@@ -1640,7 +1735,89 @@
     URL.revokeObjectURL(url);
   }
 
+  function formatHeadNoticeText(rec) {
+    if (!rec) return '';
+    const pct = Math.round(Number(rec.score) || 0);
+    if (rec.isThreat || pct >= 80 || String(rec.verdict).toUpperCase() === 'HIGH' || String(rec.verdict).toUpperCase() === 'CRITICAL') {
+      return `Scam risk · ${pct}%`;
+    }
+    if (pct >= 30 || String(rec.verdict).toUpperCase() === 'SUSPICIOUS' || String(rec.verdict).toUpperCase() === 'MEDIUM') {
+      return `Be careful · ${pct}%`;
+    }
+    return `Safe · ${pct}%`;
+  }
+
+  function syncHeadNotice() {
+    if (!state.headNotice || state.prefs.hidden || state.view !== 'closed') {
+      headNoteEl.hidden = true;
+      return;
+    }
+    if (state.headNoticeDismissedUrl && state.headNoticeDismissedUrl === state.headNotice.url && state.headNotice.tone !== 'danger' && state.headNotice.tone !== 'offline') {
+      headNoteEl.hidden = true;
+      return;
+    }
+    headNoteEl.dataset.tone = state.headNotice.tone || 'safe';
+    headNoteOpenBtn.textContent = state.headNotice.text;
+    headNoteCloseBtn.hidden = state.headNotice.tone === 'scanning';
+    headNoteEl.hidden = false;
+  }
+
+  function setHeadNotice(text, tone = 'safe', url = window.location.href) {
+    if (!text) {
+      state.headNotice = null;
+      syncHeadNotice();
+      return;
+    }
+    if (url !== state.headNoticeDismissedUrl) {
+      state.headNoticeDismissedUrl = '';
+    }
+    state.headNotice = { text, tone, url };
+    syncHeadNotice();
+  }
+
   // --- Actions & API Flows ---
+  async function runAutoPageScan(targetUrl = window.location.href) {
+    const cleanUrl = String(targetUrl || '').trim();
+    if (!/^https?:\/\//i.test(cleanUrl)) return null;
+    if (state.prefs.hidden || state.prefs.autoPageScan === false) return null;
+    if (cleanUrl === state.lastAutoScannedUrl && state.urlCache.has(cleanUrl)) {
+      const cached = state.urlCache.get(cleanUrl);
+      const tone = cached.isThreat ? (cached.score >= 80 ? 'danger' : 'warning') : cached.score >= 30 ? 'warning' : 'safe';
+      setHeadNotice(formatHeadNoticeText(cached), tone, cleanUrl);
+      return cached;
+    }
+    state.lastAutoScannedUrl = cleanUrl;
+    if (state.view === 'closed') {
+      setFoxState('scanning', { force: true, note: 'Scanning site…' });
+    }
+    setHeadNotice('Scanning site…', 'scanning', cleanUrl);
+
+    const resp = await sendBgMessage({ action: 'kitsuneCheckUrl', url: cleanUrl });
+    if (window.location.href !== cleanUrl && state.lastAutoScannedUrl !== cleanUrl) {
+      return null;
+    }
+    if (!resp.ok) {
+      const offlineMsg = resp.error && /reloaded|refresh/i.test(resp.error)
+        ? 'Refresh page to scan'
+        : "I can't reach my brain";
+      setHeadNotice(offlineMsg, 'offline', cleanUrl);
+      if (state.view === 'closed') {
+        setFoxState('offline', { force: true, note: offlineMsg });
+      }
+      return null;
+    }
+
+    const rec = normalizeCheckRecord(cleanUrl, resp.data, 'url');
+    state.urlCache.set(cleanUrl, rec);
+    state.lastRecord = rec;
+    const tone = rec.isThreat ? (rec.score >= 80 ? 'danger' : 'warning') : rec.score >= 30 ? 'warning' : 'safe';
+    setHeadNotice(formatHeadNoticeText(rec), tone, cleanUrl);
+    if (state.view === 'closed') {
+      setFoxState(tone, { force: true, note: `${rec.verdict} · ${rec.score}% risk` });
+    }
+    return rec;
+  }
+
   async function runUrlCheck(rawUrl, options = {}) {
     const trimmed = String(rawUrl || '').trim();
     const url = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
@@ -1661,6 +1838,7 @@
     rec.demoLabel = options.demoLabel || null;
     state.lastRecord = rec;
     const outcome = rec.isThreat ? (rec.score >= 80 ? 'danger' : 'warning') : rec.score >= 30 ? 'warning' : 'safe';
+    setHeadNotice(formatHeadNoticeText(rec), outcome, window.location.href);
     setFoxState(outcome, { force: true, note: `${rec.verdict} · ${rec.score}% risk` });
     renderVerdictBubble(rec);
     return rec;
@@ -1766,6 +1944,7 @@
 
     state.lastRecord = rec;
     const outcome = rec.isThreat ? (rec.score >= 80 ? 'danger' : 'warning') : rec.score >= 30 ? 'warning' : 'safe';
+    setHeadNotice(formatHeadNoticeText(rec), outcome, window.location.href);
     setFoxState(outcome, { force: true, note: `${rec.platform}: ${rec.verdict} · ${rec.score}%` });
     renderVerdictBubble(rec);
     return rec;
@@ -1823,6 +2002,7 @@
     state.view = viewName;
     bubble.classList.toggle('deep-mode', viewName === 'deep');
     bubble.hidden = false;
+    headNoteEl.hidden = true;
     petBtn.setAttribute('aria-expanded', 'true');
     applyPosition();
   }
@@ -2129,6 +2309,7 @@
     bubble.hidden = true;
     petBtn.setAttribute('aria-expanded', 'false');
     restoreUnderlyingState();
+    syncHeadNotice();
   }
 
   function buildBubbleHeader(subtitleText) {
@@ -2959,6 +3140,39 @@
       toggleFromButton();
     });
 
+    headNoteOpenBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.lastRecord) {
+        renderVerdictBubble(state.lastRecord);
+      } else {
+        renderMenuBubble();
+      }
+    });
+
+    headNoteCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.headNoticeDismissedUrl = (state.headNotice && state.headNotice.url) || window.location.href;
+      syncHeadNotice();
+    });
+
+    const scheduleSpaAutoScan = () => {
+      clearTimeout(state.autoPageTimer);
+      state.autoPageTimer = setTimeout(() => {
+        if (window.location.href !== state.lastAutoScannedUrl) {
+          runAutoPageScan(window.location.href);
+        }
+      }, 650);
+    };
+    window.addEventListener('popstate', scheduleSpaAutoScan);
+    window.addEventListener('hashchange', scheduleSpaAutoScan);
+    window.addEventListener('click', () => {
+      setTimeout(() => {
+        if (window.location.href !== state.lastAutoScannedUrl) {
+          scheduleSpaAutoScan();
+        }
+      }, 900);
+    }, { passive: true });
+
     window.addEventListener('ph-kitsune-toggle', () => {
       if (state.prefs.hidden) {
         savePrefs({ hidden: false, minimized: false });
@@ -3284,6 +3498,9 @@
     applyPrefsToDom();
     setupInteractions();
     ensureMasterLoop();
+    setTimeout(() => {
+      runAutoPageScan(window.location.href);
+    }, 350);
   }
 
   init();

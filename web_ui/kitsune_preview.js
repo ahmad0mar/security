@@ -156,13 +156,31 @@
         width: 48px; height: 48px; display: grid; place-items: center;
       }
       .fox-btn img { width: 48px; height: 48px; image-rendering: pixelated; image-rendering: crisp-edges; }
+      .head-note {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 220px;
+        white-space: nowrap; border-radius: 999px; padding: 3px 6px 3px 9px;
+        background: var(--bg); border: 1px solid var(--border-strong);
+        font-size: 11.5px; font-weight: 700; color: var(--text);
+      }
+      .head-note[data-tone="scanning"] { border-color: var(--accent); color: var(--text); }
+      .head-note[data-tone="safe"] { border-color: var(--safe); color: var(--safe); }
+      .head-note[data-tone="warning"] { border-color: var(--warn); color: var(--warn); }
+      .head-note[data-tone="danger"] { border-color: var(--danger); color: var(--danger); }
+      .head-note-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+      .head-note-open { border: none; background: transparent; color: inherit; font: inherit; padding: 0; cursor: pointer; }
+      .head-note-open:hover { text-decoration: underline; }
+      .head-note-close { border: none; background: transparent; color: var(--muted); font: inherit; cursor: pointer; padding: 0 2px; line-height: 1; }
     `;
 
     const bubble = el('div', { className: 'bubble', hidden: 'true' });
+    const headNoteDot = el('span', { className: 'head-note-dot' });
+    const headNoteOpen = el('button', { type: 'button', className: 'head-note-open', textContent: '' });
+    const headNoteClose = el('button', { type: 'button', className: 'head-note-close', textContent: '×', title: 'Dismiss' });
+    const headNoteEl = el('div', { className: 'head-note', hidden: 'true' }, [headNoteDot, headNoteOpen, headNoteClose]);
     const foxImg = el('img', { src: '/ui/sprites/idle.png', width: '48', height: '48', alt: 'Kitsune fox' });
     const foxBtn = el('button', { type: 'button', className: 'fox-btn', title: 'Click Kitsune Guard Extension Preview' }, [foxImg]);
 
-    const wrap = el('div', { className: 'wrap' }, [bubble, foxBtn]);
+    const wrap = el('div', { className: 'wrap' }, [bubble, headNoteEl, foxBtn]);
     shadow.appendChild(style);
     shadow.appendChild(wrap);
     document.body.appendChild(hostEl);
@@ -178,14 +196,34 @@
       foxImg.src = `/ui/sprites/${pose}.png`;
     }
 
+    let noteState = null;
+
+    function syncNote() {
+      if (!noteState || bubbleView !== 'closed') {
+        headNoteEl.hidden = true;
+        return;
+      }
+      headNoteEl.setAttribute('data-tone', noteState.tone || 'safe');
+      headNoteOpen.textContent = noteState.text;
+      headNoteClose.hidden = noteState.tone === 'scanning';
+      headNoteEl.hidden = false;
+    }
+
+    function setNote(text, tone) {
+      noteState = text ? { text, tone } : null;
+      syncNote();
+    }
+
     function openCard(viewName, title, sub, bodyNodes) {
       bubbleView = viewName;
       bubble.hidden = false;
+      headNoteEl.hidden = true;
       bubble.classList.toggle('deep', viewName === 'deep');
       const closeBtn = el('button', { type: 'button', className: 'ibtn', textContent: '×', title: 'Close' });
       closeBtn.addEventListener('click', () => {
         bubble.hidden = true;
         bubbleView = 'closed';
+        syncNote();
       });
       bubble.replaceChildren(
         el('div', { className: 'head' }, [
@@ -309,6 +347,7 @@
 
     async function checkUrl(url, renderCard = true) {
       setPose('typing1');
+      setNote('Scanning site…', 'scanning');
       if (renderCard) {
         openCard('thinking', 'Scanning…', 'Checking link', [el('div', { className: 'deep-p', textContent: `Scanning ${url}…` })]);
       }
@@ -327,11 +366,15 @@
         };
         if (!rec.reasons.length) rec.reasons = [isThreat ? 'Suspicious phishing indicators detected.' : 'No phishing indicators detected.'];
         lastRec = rec;
+        const tone = isThreat ? (score >= 80 ? 'danger' : 'warning') : score >= 30 ? 'warning' : 'safe';
+        const label = isThreat ? `Scam risk · ${score}%` : score >= 30 ? `Be careful · ${score}%` : `Safe · ${score}%`;
+        setNote(label, tone);
         if (renderCard) renderVerdict(rec);
-        else setPose(isThreat ? 'shocked' : 'happy');
+        else setPose(isThreat ? 'shocked' : score >= 30 ? 'worried' : 'happy');
       } catch (err) {
         setPose('dizzy');
-        openCard('err', 'Connection Error', 'Extension Preview', [el('div', { className: 'deep-p', textContent: err.message })]);
+        setNote("Can't connect", 'danger');
+        if (renderCard) openCard('err', 'Connection Error', 'Extension Preview', [el('div', { className: 'deep-p', textContent: err.message })]);
       }
     }
 
@@ -348,6 +391,15 @@
       }
     }
 
+    headNoteOpen.addEventListener('click', () => {
+      if (lastRec) renderVerdict(lastRec);
+      else renderMenu();
+    });
+    headNoteClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setNote('', '');
+    });
+
     foxBtn.addEventListener('click', () => {
       if (bubbleView === 'closed') {
         setPose('hop2');
@@ -356,6 +408,7 @@
       } else {
         bubble.hidden = true;
         bubbleView = 'closed';
+        syncNote();
       }
     });
 
@@ -385,11 +438,14 @@
       } else if (e.key === 'Escape' && bubbleView !== 'closed') {
         bubble.hidden = true;
         bubbleView = 'closed';
+        syncNote();
       }
     });
 
     hostEl.__openPreviewMenu = () => {
-      renderMenu();
+      bubble.hidden = true;
+      bubbleView = 'closed';
+      checkUrl(window.location.href, false);
     };
     return hostEl;
   }
