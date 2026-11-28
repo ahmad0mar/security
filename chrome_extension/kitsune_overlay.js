@@ -167,13 +167,25 @@
 
   function sendBgMessage(payload) {
     return new Promise((resolve) => {
+      if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
+        resolve({
+          ok: false,
+          errorType: 'offline',
+          error: 'Extension was updated or reloaded — refresh this page (Ctrl+R) and try again.',
+        });
+        return;
+      }
       try {
         chrome.runtime.sendMessage(payload, (response) => {
           if (chrome.runtime.lastError) {
+            const msg = String(chrome.runtime.lastError.message || '');
+            const invalidated = /invalidated/i.test(msg);
             resolve({
               ok: false,
               errorType: 'offline',
-              error: "I can't reach my brain — extension background worker unavailable.",
+              error: invalidated
+                ? 'Extension was updated or reloaded — refresh this page (Ctrl+R) and try again.'
+                : "I can't reach my brain — extension background worker unavailable.",
             });
             return;
           }
@@ -185,11 +197,15 @@
             }
           );
         });
-      } catch {
+      } catch (err) {
+        const msg = String(err && err.message ? err.message : '');
+        const invalidated = /invalidated/i.test(msg) || !chrome?.runtime?.id;
         resolve({
           ok: false,
           errorType: 'offline',
-          error: "I can't reach my brain — messaging blocked on this page.",
+          error: invalidated
+            ? 'Extension was updated or reloaded — refresh this page (Ctrl+R) and try again.'
+            : "I can't reach my brain — messaging blocked on this page.",
         });
       }
     });
