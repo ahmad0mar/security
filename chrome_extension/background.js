@@ -105,7 +105,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     console.log('📨 Received message:', message.action || message.type, 'Full message:', message);
 
     if (message.action && message.action.startsWith('kitsune')) {
-        handleKitsuneMessage(message, sendResponse);
+        handleKitsuneMessage(message, sender, sendResponse);
         return true;
     }
 
@@ -1568,16 +1568,28 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 console.log('🚀 Enhanced Phishing Hunter Background Script Loaded');
 
 // --- Kitsune Guard Floating Overlay Bridge ---
+async function resolveKitsuneBaseUrl() {
+    try {
+        const stored = await chrome.storage.local.get(['phServerUrl']);
+        const custom = String(stored?.phServerUrl || '').trim().replace(/\/+$/, '');
+        if (custom && /^https?:\/\//i.test(custom)) return custom;
+    } catch {
+        // Ignore storage read failure
+    }
+    return MONITORING_CONFIG.apiUrl;
+}
+
 async function kitsuneFetchJson(path, options = {}, timeoutMs = 10000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
+        const baseUrl = await resolveKitsuneBaseUrl();
         const headers = {
             'Accept': 'application/json',
             ...(options.body ? { 'Content-Type': 'application/json' } : {}),
             ...(options.headers || {})
         };
-        const resp = await fetch(`${MONITORING_CONFIG.apiUrl}${path}`, {
+        const resp = await fetch(`${baseUrl}${path}`, {
             ...options,
             headers,
             signal: controller.signal
@@ -1623,7 +1635,7 @@ async function kitsuneFetchJson(path, options = {}, timeoutMs = 10000) {
     }
 }
 
-async function handleKitsuneMessage(message, sendResponse) {
+async function handleKitsuneMessage(message, sender, sendResponse) {
     try {
         switch (message.action) {
             case 'kitsuneCheckUrl': {
@@ -1692,6 +1704,34 @@ async function handleKitsuneMessage(message, sendResponse) {
                     return;
                 }
                 const res = await kitsuneFetchJson(`/lookalike_check?domain=${encodeURIComponent(domain)}`);
+                sendResponse(res);
+                return;
+            }
+            case 'kitsuneAnalyzeScreenshot': {
+                const winId = sender?.tab?.windowId ?? chrome.windows.WINDOW_ID_CURRENT;
+                const dataUrl = await new Promise((resolve, reject) => {
+                    chrome.tabs.captureVisibleTab(winId, { format: 'png' }, (shot) => {
+                        if (chrome.runtime.lastError) {
+                            reject(new Error(chrome.runtime.lastError.message));
+                            return;
+                        }
+                        if (!shot) {
+                            reject(new Error('Could not capture tab screenshot.'));
+                            return;
+                        }
+                        resolve(shot);
+                    });
+                });
+                const res = await kitsuneFetchJson('/analyze_screenshot', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        image: dataUrl,
+                        mode: String(message.mode || 'auto'),
+                        platform: String(message.platform || 'Screen'),
+                        page_url: String(message.url || sender?.tab?.url || ''),
+                        text_hint: String(message.textHint || ''),
+                    }),
+                }, 25000);
                 sendResponse(res);
                 return;
             }

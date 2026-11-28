@@ -111,6 +111,7 @@ PUBLIC_PATHS = {"/health", "/", "/ui"}
 ADMIN_PATHS = {"/retrain_model", "/learning_stats"}
 TRUSTED_ORIGINS = [
     "chrome-extension://*",  # Allow any Chrome extension (can be further restricted)
+    re.compile(r"^https://[a-zA-Z0-9-]+\.vercel\.app$"),
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:5000",  # For testing
@@ -1140,6 +1141,211 @@ def analyze_sms():
         return jsonify({'error': 'Failed to analyze SMS'}), 500
 
 
+def _ocr_image_bytes(image_bytes):
+    """Extract visible text from a PNG/JPEG screenshot using built-in Windows WinRT OCR."""
+    import tempfile
+
+    if not image_bytes or os.name != 'nt':
+        return ""
+
+    suffix = ".jpg" if image_bytes[:3] == b"\xff\xd8\xff" else ".png"
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tf:
+            tf.write(image_bytes)
+            tmp_path = tf.name
+
+        escaped = tmp_path.replace("'", "''")
+        ps_script = f"""
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {{ $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' }})[0]
+function Await($WinRtTask, $ResultType) {{
+    $asTask = $asTaskGeneric.MakeGenericMethod($ResultType)
+    $netTask = $asTask.Invoke($null, @($WinRtTask))
+    $netTask.GetAwaiter().GetResult()
+}}
+$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics.Imaging, ContentType=WindowsRuntime]
+$null = [Windows.Graphics.Imaging.SoftwareBitmap, Windows.Graphics.Imaging, ContentType=WindowsRuntime]
+$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType=WindowsRuntime]
+$null = [Windows.Media.Ocr.OcrResult, Windows.Foundation, ContentType=WindowsRuntime]
+$fs = [System.IO.File]::OpenRead('{escaped}')
+try {{
+    $stream = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($fs)
+    $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
+    $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+    $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
+    if (-not $engine) {{
+        $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('en-US'))
+    }}
+    if ($engine) {{
+        $res = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
+        Write-Output $res.Text
+    }}
+}} finally {{
+    $fs.Dispose()
+}}
+"""
+        import base64
+        encoded = base64.b64encode(ps_script.encode("utf-16-le")).decode("ascii")
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-EncodedCommand", encoded],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=15,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout.strip()
+        return ""
+    except Exception as exc:
+        logger.warning(f"Screenshot OCR failed: {exc}")
+        return ""
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+
+
+@app.route('/analyze_screenshot', methods=['POST'])
+def analyze_screenshot():
+    """Analyze a visible-tab screenshot (Gmail, WhatsApp, SMS/Messages) via OCR + detectors."""
+    import base64
+
+    try:
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify({'error': 'No JSON data provided'}), 400
+
+        raw_img = str(data.get('image') or data.get('image_data_url') or '').strip()
+        mode = str(data.get('mode') or 'auto').strip().lower()
+        platform = str(data.get('platform') or 'Screen').strip()[:40]
+        page_url = str(data.get('page_url') or '').strip()[:512]
+        text_hint = str(data.get('text_hint') or '').strip()[:4000]
+
+        if not raw_img:
+            return jsonify({'error': 'Screenshot image data is required'}), 400
+
+        if raw_img.startswith('data:') and ',' in raw_img:
+            raw_img = raw_img.split(',', 1)[1]
+
+        if len(raw_img) > 11_000_000:
+            return jsonify({'error': 'Screenshot too large (max 8 MB)'}), 400
+
+        try:
+            image_bytes = base64.b64decode(raw_img, validate=True)
+        except Exception:
+            return jsonify({'error': 'Invalid base64 image payload'}), 400
+
+        if len(image_bytes) > 8 * 1024 * 1024:
+            return jsonify({'error': 'Screenshot too large (max 8 MB)'}), 400
+
+        ocr_text = _ocr_image_bytes(image_bytes)
+        analysis_text = ocr_text if len(ocr_text.strip()) >= 8 else (text_hint or ocr_text)
+        source_used = 'screenshot_ocr' if len(ocr_text.strip()) >= 8 else ('page_text_fallback' if text_hint else 'screenshot_ocr')
+
+        if not analysis_text.strip():
+            return jsonify({
+                'ok': True,
+                'mode': mode,
+                'platform': platform,
+                'ocr_text': '',
+                'source': source_used,
+                'risk_score': 0,
+                'verdict': 'UNKNOWN',
+                'is_threat': False,
+                'reasons': ['No readable text or links could be read from this screenshot.'],
+                'detailed_reasons': [
+                    'We captured a screenshot of your active tab, but no text or web links were visible enough to read.',
+                    'Make sure the email or chat message is open on screen and press Shift+9 again.'
+                ],
+                'extracted_urls': [],
+                'recommendations': ['Open a specific email or chat message on screen and press Shift+9 again.'],
+            })
+
+        sms_res = sms_detector.analyze_with_links(analysis_text, url_checker=_check_sms_url) if sms_detector else {}
+        email_res = None
+        sender_found = ''
+        if mode == 'email':
+            m = re.search(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', analysis_text)
+            sender_found = m.group(0) if m else ''
+            email_res = analyze_email_content(analysis_text, sender_found)
+
+        sms_score = float(sms_res.get('risk_score') or 0)
+        email_score = float(email_res.get('risk_score') or 0) if email_res else 0.0
+        combined_score = int(round(max(sms_score, email_score)))
+        is_threat = bool(sms_res.get('is_scam')) or bool(email_res and email_res.get('is_phishing')) or combined_score >= 50
+
+        if combined_score >= 80:
+            verdict = 'CRITICAL'
+        elif is_threat or combined_score >= 55:
+            verdict = 'HIGH'
+        elif combined_score >= 30:
+            verdict = 'SUSPICIOUS'
+        else:
+            verdict = 'SAFE'
+
+        reasons = []
+        for r in (sms_res.get('reasons') or []):
+            if r and r not in reasons:
+                reasons.append(r)
+        if email_res:
+            for item in (email_res.get('sender_analysis', {}).get('flags') or []):
+                if item and item not in reasons:
+                    reasons.append(f"Sender flag: {item}")
+            for item in (email_res.get('content_analysis', {}).get('flags') or []):
+                if item and item not in reasons:
+                    reasons.append(f"Message flag: {item}")
+
+        extracted_urls = sms_res.get('url_checks') or []
+        if not reasons:
+            reasons = [
+                f"Checked visible {platform} screenshot ({len(analysis_text)} characters read, {len(extracted_urls)} link(s) found) — no scam indicators triggered."
+            ]
+
+        detailed_reasons = [
+            f"Captured live screenshot of {platform} ({page_url or mode}) using {source_used.replace('_', ' ')} and read {len(analysis_text)} characters.",
+            *( [f"Detected sender email in view: {sender_found}."] if sender_found else [] ),
+            *( [f"Found {len(extracted_urls)} link(s) inside the message and scanned each one individually."] if extracted_urls else ["No clickable web links were found in the visible text."] ),
+            *reasons,
+        ]
+
+        recs = list(sms_res.get('recommendations') or [])
+        if email_res:
+            for r in (email_res.get('recommendations') or []):
+                if r and r not in recs:
+                    recs.append(r)
+        if not recs:
+            recs = [
+                'Be cautious of urgent requests for OTPs, passwords, or bank transfers.' if is_threat
+                else f'This visible {platform} screen looks safe based on the text and links scanned.'
+            ]
+
+        return jsonify({
+            'ok': True,
+            'mode': mode,
+            'platform': platform,
+            'source': source_used,
+            'ocr_text': ocr_text[:1500] if ocr_text else analysis_text[:1500],
+            'sender': sender_found,
+            'risk_score': combined_score,
+            'verdict': verdict,
+            'is_threat': is_threat,
+            'reasons': reasons,
+            'detailed_reasons': detailed_reasons,
+            'extracted_urls': extracted_urls,
+            'recommendations': recs[:6],
+            'email_analysis': email_res,
+            'sms_analysis': sms_res,
+        })
+
+    except Exception as e:
+        logger.error(f"Screenshot analysis error: {e}")
+        return jsonify({'error': 'Failed to analyze screenshot'}), 500
+
+
 WEB_UI_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web_ui')
 
 
@@ -1262,47 +1468,54 @@ def process_feedback(feedback_data):
         'training_sample': training_sample
     }
 
+def _writable_data_file(filename):
+    """Use repo data/ locally; fall back to /tmp on read-only serverless platforms (Vercel)."""
+    import tempfile
+    local_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+    try:
+        os.makedirs(local_dir, exist_ok=True)
+        probe = os.path.join(local_dir, '.write_probe')
+        with open(probe, 'w') as pf:
+            pf.write('')
+        os.remove(probe)
+        return os.path.join(local_dir, filename)
+    except OSError:
+        tmp_dir = os.path.join(tempfile.gettempdir(), 'phishinghunter_data')
+        os.makedirs(tmp_dir, exist_ok=True)
+        return os.path.join(tmp_dir, filename)
+
+
 def store_feedback(feedback_data):
     """Store feedback data for analysis."""
     import json
-    import os
-    
-    feedback_file = 'data/user_feedback.jsonl'
-    
-    # Create directory if it doesn't exist
-    os.makedirs(os.path.dirname(feedback_file), exist_ok=True)
-    
-    # Append feedback to file
-    with open(feedback_file, 'a') as f:
+    feedback_file = _writable_data_file('user_feedback.jsonl')
+    with open(feedback_file, 'a', encoding='utf-8') as f:
         f.write(json.dumps(feedback_data) + '\n')
+
 
 def store_training_sample(sample):
     """Store training sample for model improvement."""
     import json
-    import os
     import uuid
-    
-    training_file = 'data/training_samples.jsonl'
-    
-    # Create directory if it doesn't exist
-    os.makedirs(os.path.dirname(training_file), exist_ok=True)
-    
-    # Add unique ID
+    training_file = _writable_data_file('training_samples.jsonl')
     sample['id'] = str(uuid.uuid4())
-    
-    # Append to file
-    with open(training_file, 'a') as f:
+    with open(training_file, 'a', encoding='utf-8') as f:
         f.write(json.dumps(sample) + '\n')
-    
     return sample['id']
+
 
 def get_total_feedback_count():
     """Get total number of feedback samples."""
-    try:
-        with open('data/user_feedback.jsonl', 'r') as f:
-            return sum(1 for line in f)
-    except FileNotFoundError:
-        return 0
+    for path in (
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'user_feedback.jsonl'),
+        _writable_data_file('user_feedback.jsonl'),
+    ):
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                return sum(1 for _ in f)
+        except FileNotFoundError:
+            continue
+    return 0
 
 def should_update_model(model_error):
     """Determine if model should be updated based on error rate."""

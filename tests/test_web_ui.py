@@ -22,17 +22,28 @@ def test_dashboard_routes_serve_assets(client):
         assert res.status_code == 200
         html = res.get_data(as_text=True)
         assert "Kitsune Guard" in html
-        assert "Explainable AI Feature Contributions" in html
+        assert "Why the AI Scored It This Way" in html
+        assert "Extension: OFF" in html
         assert "/ui/styles.css" in html
+        assert "/ui/kitsune_preview.js" in html
         assert "/ui/app.js" in html
 
     css_res = client.get("/ui/styles.css")
     assert css_res.status_code == 200
     assert "#FAF9F5" in css_res.get_data(as_text=True)
 
+    prev_res = client.get("/ui/kitsune_preview.js")
+    assert prev_res.status_code == 200
+    assert "toggleKitsuneWebPreview" in prev_res.get_data(as_text=True)
+
     js_res = client.get("/ui/app.js")
     assert js_res.status_code == 200
     assert "handleAssistantCommand" in js_res.get_data(as_text=True)
+
+
+def test_vercel_entrypoint_imports():
+    from api.index import app
+    assert app is not None
 
 
 def test_dashboard_loads_when_api_key_enabled_but_api_is_protected(monkeypatch):

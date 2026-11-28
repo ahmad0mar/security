@@ -16,7 +16,7 @@
   const AUTO_SCAN_CAP = 20;
   const AUTO_COOLDOWN_MS = 900;
 
-  const VALID_SPRITE_SIZES = [48, 96, 192];
+  const VALID_SPRITE_SIZES = [40, 48, 64];
   const SPRITE_NAMES = [
     'idle', 'typing1', 'typing2', 'stretch', 'yawn', 'sleep',
     'hop1', 'hop2', 'hop3', 'hang', 'alert', 'worried',
@@ -72,7 +72,7 @@
   const DEFAULT_PREFS = {
     x: null,
     y: null,
-    spriteSize: 96,
+    spriteSize: 48,
     minimized: false,
     hidden: false,
     inspectKeepChecking: false,
@@ -232,8 +232,7 @@
   }
 
   function getSpriteSize() {
-    const s = Number(state.prefs.spriteSize);
-    return VALID_SPRITE_SIZES.includes(s) ? s : 96;
+    return 48;
   }
 
   // --- Scoped Shadow DOM Styles ---
@@ -247,8 +246,8 @@
       pointer-events: none;
       --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
       font-family: var(--font-mono);
-      --radius: 0px;
-      --shadow-key: 3px 3px 0 var(--border-strong);
+      --radius: 4px;
+      --shadow-key: none;
       --bg: #FAF9F5;
       --surface: #FFFFFF;
       --muted-bg: #EFECE3;
@@ -314,11 +313,11 @@
 
     .pet-btn {
       pointer-events: auto;
-      min-width: 56px;
-      min-height: 56px;
-      border: 1px solid var(--accent);
-      background: var(--bg);
-      box-shadow: 3px 3px 0 var(--border-strong);
+      min-width: 48px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
       cursor: grab;
       display: grid;
       place-items: center;
@@ -326,9 +325,8 @@
       position: relative;
       touch-action: none;
     }
-    .pet-btn[data-size="48"] { padding: 4px; }
-    .pet-btn:hover { box-shadow: 3px 3px 0 var(--accent); }
-    .pet-btn:active { cursor: grabbing; transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
+    .pet-btn:hover { opacity: 0.92; background: transparent; border: none; }
+    .pet-btn:active { cursor: grabbing; opacity: 0.85; }
     .pet-btn:focus-visible, button:focus-visible, input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -337,16 +335,16 @@
     .pet-btn.minimized {
       min-width: 0;
       width: auto;
-      height: 36px;
-      border: 1px solid var(--accent);
+      height: 32px;
+      border: 1px solid var(--border-strong);
       background: var(--bg);
-      box-shadow: 3px 3px 0 var(--border-strong);
-      padding: 0 10px 0 6px;
+      box-shadow: none;
+      padding: 0 8px 0 5px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text);
     }
@@ -437,26 +435,22 @@
     .bubble {
       pointer-events: auto;
       position: absolute;
-      width: 404px;
+      width: 268px;
       max-width: calc(100vw - 24px);
       background: var(--bg);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
+      box-shadow: none;
     }
 
     .bubble-pointer {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      background: var(--bg);
-      border: 1px solid var(--accent);
-      pointer-events: none;
+      display: none;
     }
 
     .bubble-header {
-      padding: 8px 10px;
+      padding: 6px 8px;
       background: var(--surface);
       border-bottom: 1px solid var(--border-strong);
       display: flex;
@@ -472,11 +466,11 @@
     }
     .bubble-title {
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--accent);
     }
     .bubble-subtitle {
-      font-size: 13px;
+      font-size: 11.5px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -489,8 +483,8 @@
       flex-shrink: 0;
     }
     .icon-btn {
-      min-width: 26px;
-      height: 26px;
+      min-width: 22px;
+      height: 22px;
       border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--text-muted);
@@ -498,7 +492,7 @@
       display: grid;
       place-items: center;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 0 4px;
     }
@@ -506,59 +500,63 @@
     .icon-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--surface); }
 
     .bubble-body {
-      padding: 10px;
-      max-height: 410px;
+      padding: 8px;
+      max-height: 220px;
       overflow-y: auto;
     }
 
     .menu-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 5px;
     }
     .menu-btn {
-      min-height: 34px;
-      padding: 5px 8px;
-      border: 1px solid var(--border-strong);
+      min-width: 0;
+      min-height: 28px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       white-space: nowrap;
-      box-shadow: 3px 3px 0 var(--border-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: none;
     }
-    .menu-btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: 3px 3px 0 var(--accent); }
-    .menu-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
+    .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-btn:active { opacity: 0.85; }
     .menu-btn.accent {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-contrast);
-      box-shadow: 3px 3px 0 var(--text);
+      box-shadow: none;
     }
     .menu-btn.accent:hover { background: var(--accent-hover); color: var(--accent-contrast); }
 
     .transcript-line {
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      margin-bottom: 4px;
+      gap: 5px;
+      margin-bottom: 3px;
       word-break: break-all;
+      font-size: 12px;
     }
     .t-bullet { color: var(--accent); font-weight: 700; }
     .t-branch { color: var(--text-muted); }
 
     .risk-text-bar {
-      margin: 6px 0 8px;
-      padding: 5px 8px;
+      margin: 4px 0 6px;
+      padding: 4px 6px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
     }
     .risk-text-bar.safe { color: var(--safe); border-color: var(--safe); }
@@ -569,15 +567,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border: 1px solid currentColor;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
     }
     .badge.safe { background: var(--safe-bg); color: var(--safe); }
@@ -587,40 +585,40 @@
 
     .score-pill {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text);
     }
 
     .target-line {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       color: var(--text-muted);
       word-break: break-all;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 8px;
-      margin-bottom: 8px;
+      padding: 4px 6px;
+      margin-bottom: 6px;
     }
 
     .lookalike-box {
-      padding: 6px 8px;
+      padding: 4px 6px;
       background: var(--danger-bg);
       border: 1px solid var(--danger);
       color: var(--danger);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .reasons-list {
       list-style: none;
-      margin: 0 0 10px;
+      margin: 0 0 6px;
       padding: 0;
-      font-size: 13px;
+      font-size: 11.5px;
       color: var(--text);
     }
-    .reasons-list li + li { margin-top: 4px; }
+    .reasons-list li + li { margin-top: 3px; }
     .sig-prefix { font-weight: 700; margin-right: 4px; }
     .sig-risk { color: var(--danger); }
     .sig-safe { color: var(--safe); }
@@ -629,24 +627,24 @@
     .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 5px;
     }
     .small-btn {
-      min-height: 30px;
-      padding: 3px 9px;
-      border: 1px solid var(--border-strong);
+      min-height: 26px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 3px 3px 0 var(--border-strong);
+      box-shadow: none;
     }
-    .small-btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: 3px 3px 0 var(--accent); }
-    .small-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
-    .small-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); box-shadow: 3px 3px 0 var(--text); }
+    .small-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .small-btn:active { opacity: 0.85; }
+    .small-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); box-shadow: none; }
     .small-btn.primary:hover { background: var(--accent-hover); color: var(--accent-contrast); }
 
     .prompt-form {
@@ -702,38 +700,96 @@
     }
 
     .xai-block {
-      margin-bottom: 10px;
-      padding: 8px;
+      margin-bottom: 6px;
+      padding: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
     }
     .xai-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .xai-item {
       display: flex;
       justify-content: space-between;
+      gap: 6px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 11.5px;
       padding: 2px 0;
     }
     .xai-val-risk { color: var(--danger); font-weight: 700; }
     .xai-val-safe { color: var(--safe); font-weight: 700; }
 
+    .tech-details {
+      margin: 4px 0 6px;
+      border: 1px solid var(--border);
+      padding: 4px 6px;
+      background: var(--surface);
+      font-size: 11.5px;
+    }
+    .tech-details summary {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bubble.deep-mode {
+      width: 336px;
+    }
+    .bubble.deep-mode .bubble-body {
+      max-height: 315px;
+    }
+    .deep-section {
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+    .deep-h {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .deep-p {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .deep-list {
+      margin: 0 0 4px 14px;
+      padding: 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .deep-list li + li { margin-top: 3px; }
+    .ocr-preview {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 6px;
+      max-height: 68px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 4px;
+    }
+
     /* Transcript-Style Secondary Chat Window (Screen 4) */
     .chat-log {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 230px;
+      gap: 6px;
+      max-height: 135px;
       overflow-y: auto;
-      padding: 8px;
+      padding: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .chat-msg {
       display: flex;
@@ -1611,35 +1667,135 @@
     return rec;
   }
 
-  async function runDetailsOrExplain(rec, focusExplain = false) {
+  function detectPageScanContext() {
+    const hostLower = (window.location.hostname || '').toLowerCase();
+    if (/(^|\.)mail\.google\.com$/.test(hostLower)) {
+      return { screenshot: true, mode: 'email', platform: 'Gmail' };
+    }
+    if (/(^|\.)(outlook\.live\.com|outlook\.office\.com|mail\.yahoo\.com|mail\.proton\.me)$/.test(hostLower)) {
+      return { screenshot: true, mode: 'email', platform: 'Webmail' };
+    }
+    if (/(^|\.)web\.whatsapp\.com$/.test(hostLower)) {
+      return { screenshot: true, mode: 'whatsapp', platform: 'WhatsApp' };
+    }
+    if (/(^|\.)(messages\.google\.com|voice\.google\.com|web\.telegram\.org|discord\.com)$/.test(hostLower)) {
+      return { screenshot: true, mode: 'sms', platform: 'Messages' };
+    }
+    return { screenshot: false, mode: 'url', platform: 'Website' };
+  }
+
+  function extractVisibleMainTextFallback() {
+    try {
+      const mainEl = document.querySelector('[role="main"], #main, .nH, main') || document.body;
+      const raw = (mainEl && mainEl.innerText) ? mainEl.innerText : '';
+      return raw.replace(/\s+/g, ' ').trim().slice(0, 2500);
+    } catch {
+      return '';
+    }
+  }
+
+  async function runScreenshotScan(ctx) {
+    startNewScan(`Capturing ${ctx.platform}…`);
+    setFoxState('scanning', { force: true, note: `Scanning ${ctx.platform}…` });
+
+    // Hide Kitsune briefly so it does not cover the email/chat screenshot
+    const prevVisibility = host.style.visibility;
+    host.style.visibility = 'hidden';
+    await new Promise((r) => setTimeout(r, 75));
+    let resp;
+    try {
+      const textHint = extractVisibleMainTextFallback();
+      resp = await sendBgMessage({
+        action: 'kitsuneAnalyzeScreenshot',
+        mode: ctx.mode,
+        platform: ctx.platform,
+        url: window.location.href,
+        textHint,
+      });
+    } finally {
+      host.style.visibility = prevVisibility || 'visible';
+    }
+
+    renderThinking(`Analyzing ${ctx.platform} screenshot…`);
+    if (!resp || !resp.ok) {
+      renderError((resp && resp.error) || `Could not scan ${ctx.platform} screenshot.`);
+      return null;
+    }
+
+    const d = resp.data || {};
+    const score = Number.isFinite(Number(d.risk_score)) ? Math.round(Number(d.risk_score)) : 0;
+    const isThreat = Boolean(d.is_threat) || score >= 50;
+    const verdict = String(d.verdict || (score >= 80 ? 'CRITICAL' : isThreat ? 'HIGH' : score >= 30 ? 'SUSPICIOUS' : 'SAFE')).toUpperCase();
+
+    const rec = {
+      kind: 'screenshot',
+      mode: d.mode || ctx.mode,
+      platform: d.platform || ctx.platform,
+      target: `${d.platform || ctx.platform} screen`,
+      verdict,
+      score,
+      isThreat,
+      lookalike: null,
+      reasons: Array.isArray(d.reasons) && d.reasons.length ? d.reasons : ['No scam indicators detected on this screen.'],
+      detailedReasons: Array.isArray(d.detailed_reasons) ? d.detailed_reasons : [],
+      extractedUrls: Array.isArray(d.extracted_urls) ? d.extracted_urls : [],
+      ocrText: String(d.ocr_text || ''),
+      sender: String(d.sender || ''),
+      sourceUsed: String(d.source || 'screenshot_ocr'),
+      recommendations: Array.isArray(d.recommendations) ? d.recommendations : [],
+      explain: null,
+      detailed: null,
+      timestamp: new Date().toISOString(),
+    };
+
+    state.lastRecord = rec;
+    const outcome = rec.isThreat ? (rec.score >= 80 ? 'danger' : 'warning') : rec.score >= 30 ? 'warning' : 'safe';
+    setFoxState(outcome, { force: true, note: `${rec.platform}: ${rec.verdict} · ${rec.score}%` });
+    renderVerdictBubble(rec);
+    return rec;
+  }
+
+  async function runSmartHotkeyScan() {
+    const ctx = detectPageScanContext();
+    if (ctx.screenshot) {
+      return runScreenshotScan(ctx);
+    }
+    return runUrlCheck(window.location.href);
+  }
+
+  async function runDetailsOrExplain(rec, focusExplain = false, openDeep = false) {
     if (!rec) {
       await runUrlCheck(window.location.href);
       rec = state.lastRecord;
       if (!rec) return;
     }
     if (rec.kind !== 'url') {
-      renderDetailsBubble(rec);
+      if (openDeep) renderDeepReasonBubble(rec);
+      else renderDetailsBubble(rec);
       return;
     }
-    startNewScan(focusExplain ? 'Computing XAI weights…' : 'Running detailed scan…');
-    renderThinking(focusExplain ? 'Explaining risk features…' : 'Fetching detailed layer report…');
-    const resp = await sendBgMessage({
-      action: focusExplain ? 'kitsuneExplainUrl' : 'kitsuneAnalyzeDetailed',
-      url: rec.target,
-    });
-    if (!resp.ok) {
-      renderError(resp.error);
-      return;
-    }
-    if (focusExplain) {
-      rec.explain = resp.data;
-    } else {
-      rec.detailed = resp.data.detailed;
-      rec.explain = resp.data.explain;
+    if (!openDeep || (!rec.detailed || !rec.explain)) {
+      startNewScan(focusExplain ? 'Computing XAI weights…' : 'Running detailed scan…');
+      renderThinking(openDeep ? 'Gathering detailed breakdown…' : (focusExplain ? 'Explaining risk features…' : 'Scanning…'));
+      const resp = await sendBgMessage({
+        action: focusExplain && !openDeep ? 'kitsuneExplainUrl' : 'kitsuneAnalyzeDetailed',
+        url: rec.target,
+      });
+      if (!resp.ok) {
+        renderError(resp.error);
+        return;
+      }
+      if (focusExplain && !openDeep) {
+        rec.explain = resp.data;
+      } else {
+        rec.detailed = resp.data.detailed;
+        rec.explain = resp.data.explain;
+      }
     }
     const outcome = rec.isThreat ? (rec.score >= 80 ? 'danger' : 'warning') : 'safe';
     setFoxState(outcome, { force: true, note: `${rec.verdict} · ${rec.score}% risk` });
-    renderDetailsBubble(rec);
+    if (openDeep) renderDeepReasonBubble(rec);
+    else renderDetailsBubble(rec);
   }
 
   // --- Bubble View Rendering ---
@@ -1649,6 +1805,7 @@
       applyPrefsToDom();
     }
     state.view = viewName;
+    bubble.classList.toggle('deep-mode', viewName === 'deep');
     bubble.hidden = false;
     petBtn.setAttribute('aria-expanded', 'true');
     applyPosition();
@@ -1679,11 +1836,72 @@
     bubble.replaceChildren(bubblePointer, ...nodes);
   }
 
-  function formatOverlayRiskBar(score, verdict) {
+  const OVERLAY_LEX_MAP = {
+    host_entropy: 'Random-looking site name',
+    url_entropy: 'Random-looking web link',
+    url_length: 'Long web link',
+    host_length: 'Long site name',
+    path_length: 'Long page path',
+    num_dots: 'Extra dots in link',
+    n_dots: 'Extra dots in link',
+    num_hyphens: 'Dashes in web link',
+    n_hyphens: 'Dashes in web link',
+    num_digits: 'Numbers in site name',
+    n_digits: 'Numbers in site name',
+    n_digits_ratio: 'Many numbers in link',
+    has_port: 'Unusual port number',
+    is_ip: 'Uses raw numbers instead of name',
+    has_ip: 'Uses raw numbers instead of name',
+    has_https: 'Has HTTPS lock',
+    is_https: 'Has HTTPS lock',
+    suspicious_tld: 'Unusual web ending',
+    subdomain_count: 'Extra sections in address',
+    n_subdomains: 'Extra sections in address',
+  };
+
+  function isNoiseFeature(raw) {
+    return String(raw || '').startsWith('char:');
+  }
+
+  function humanizeOverlayFeature(raw) {
+    const s = String(raw || '').trim();
+    const colon = s.indexOf(':');
+    if (colon === -1) return s.replace(/_/g, ' ');
+    const kind = s.slice(0, colon);
+    const name = s.slice(colon + 1);
+    if (kind === 'lex') return OVERLAY_LEX_MAP[name] || name.replace(/^n_/, 'Number of ').replace(/_/g, ' ');
+    if (kind === 'word') return `Contains "${name}"`;
+    if (kind === 'char') return `Pattern "${name}"`;
+    return `${kind}: ${name}`;
+  }
+
+  function humanizeOverlayLayer(name) {
+    const map = {
+      'Basic Validation': 'Web Address Format',
+      'Feature Analysis': 'Words & Length',
+      'Content Analysis': 'Page Text & Links',
+      'ML Classification': 'AI Scam Detector',
+      'Live Website Verification': 'Live Website Check',
+      'Live Analysis': 'Live Website Check',
+      'Lookalike Detection': 'Fake Brand Check',
+    };
+    return map[name] || name || 'Safety Check';
+  }
+
+  function humanizeOverlayVerdict(verdict, isThreat, score) {
+    const v = String(verdict || '').toUpperCase();
+    if (v === 'CRITICAL' || score >= 80) return 'DANGEROUS';
+    if (v === 'HIGH' || isThreat) return 'HIGH RISK';
+    if (v === 'SUSPICIOUS' || v === 'MEDIUM' || score >= 35) return 'BE CAREFUL';
+    if (v === 'SAFE' || v === 'LOW') return 'LOOKS SAFE';
+    return v || 'CHECKED';
+  }
+
+  function formatOverlayRiskBar(score, verdict, isThreat = false) {
     const clamped = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
     const filled = Math.round((clamped / 100) * 10);
     const bar = '\u2588'.repeat(filled) + '-'.repeat(10 - filled);
-    return `RISK [${bar}] ${clamped}%  ${String(verdict || 'SAFE').toUpperCase()}`;
+    return `SCORE [${bar}] ${clamped}% · ${humanizeOverlayVerdict(verdict, isThreat, clamped)}`;
   }
 
   function classifyOverlaySignal(text, rec) {
@@ -1898,39 +2116,10 @@
   }
 
   function buildBubbleHeader(subtitleText) {
-    const themeBtn = el('button', {
-      type: 'button',
-      className: 'icon-btn',
-      title: 'Switch Dark / Light theme',
-      'aria-label': 'Toggle theme',
-      textContent: state.prefs.theme === 'light' ? 'L' : 'D',
-    });
-    themeBtn.addEventListener('click', () => {
-      const next = state.prefs.theme === 'light' ? 'dark' : 'light';
-      savePrefs({ theme: next });
-      applyPrefsToDom();
-      themeBtn.textContent = next === 'light' ? 'L' : 'D';
-    });
-
-    const reduceBtn = el('button', {
-      type: 'button',
-      className: 'icon-btn',
-      title: 'Reduce motion (toggle animations)',
-      'aria-label': 'Reduce motion',
-      'aria-pressed': state.prefs.reduceMotion ? 'true' : 'false',
-      textContent: 'RM',
-    });
-    reduceBtn.addEventListener('click', () => {
-      const next = !state.prefs.reduceMotion;
-      savePrefs({ reduceMotion: next });
-      applyPrefsToDom();
-      reduceBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
-    });
-
     const minBtn = el('button', {
       type: 'button',
       className: 'icon-btn',
-      title: 'Minimize Kitsune',
+      title: 'Shrink Kitsune to a tiny pill',
       'aria-label': 'Minimize Kitsune',
       textContent: '-',
     });
@@ -1942,7 +2131,7 @@
     const hideBtn = el('button', {
       type: 'button',
       className: 'icon-btn',
-      title: 'Hide Kitsune (re-enable anytime from Extension Settings)',
+      title: 'Hide Kitsune (turn back on from the toolbar icon)',
       'aria-label': 'Hide Kitsune',
       textContent: 'Hide',
     });
@@ -1955,18 +2144,18 @@
     const closeBtn = el('button', {
       type: 'button',
       className: 'icon-btn',
-      title: 'Close speech bubble (Escape)',
-      'aria-label': 'Close speech bubble',
+      title: 'Close popup (Esc)',
+      'aria-label': 'Close popup',
       textContent: '×',
     });
     closeBtn.addEventListener('click', closeBubble);
 
     return el('div', { className: 'bubble-header' }, [
       el('div', { className: 'bubble-title-wrap' }, [
-        el('span', { className: 'bubble-title', textContent: '┌─ KITSUNE GUARD ─┐' }),
+        el('span', { className: 'bubble-title', textContent: 'Kitsune Guard' }),
         el('span', { className: 'bubble-subtitle', textContent: subtitleText || 'Ready on this page' }),
       ]),
-      el('div', { className: 'header-btns' }, [themeBtn, reduceBtn, minBtn, hideBtn, closeBtn]),
+      el('div', { className: 'header-btns' }, [minBtn, hideBtn, closeBtn]),
     ]);
   }
 
@@ -1974,25 +2163,25 @@
     openBubble('inspectHint');
     const keep = Boolean(state.prefs.inspectKeepChecking);
     const modeToggleBtn = makeSmallBtn(
-      keep ? '[ Mode: Keep checking ]' : '[ Mode: Check one link ]',
+      keep ? '[ Check many links ]' : '[ Check 1 link ]',
       '',
       () => {
         savePrefs({ inspectKeepChecking: !state.prefs.inspectKeepChecking });
         renderInspectHintBubble();
       }
     );
-    const exitBtn = makeSmallBtn('[ Exit (Esc) ]', 'primary', () => setInspectMode(false));
+    const exitBtn = makeSmallBtn('[ Done (Esc) ]', 'primary', () => setInspectMode(false));
     const menuBtn = makeSmallBtn('[ Menu ]', '', () => {
       setInspectMode(false);
       renderMenuBubble();
     });
 
     setBubbleContent(
-      buildBubbleHeader('Inspect Mode (Shift+0)'),
+      buildBubbleHeader('Link Checker (Shift+0)'),
       el('div', { className: 'bubble-body' }, [
         el('div', {
           className: 'hint-box',
-          textContent: "Click a link and I'll check it — navigation stays paused so nothing opens automatically.",
+          textContent: "Click any link on the page and I'll check if it's safe before it opens.",
         }),
         el('div', { className: 'action-row' }, [modeToggleBtn, exitBtn, menuBtn]),
       ])
@@ -2002,7 +2191,7 @@
   function renderMenuBubble() {
     openBubble('menu');
     const autoBtn = makeMenuBtn(
-      `[ Auto hover: ${state.prefs.autoMode ? 'ON' : 'OFF'} ]`,
+      `Hover: ${state.prefs.autoMode ? 'ON' : 'OFF'}`,
       state.prefs.autoMode ? 'accent' : '',
       () => {
         const next = !state.prefs.autoMode;
@@ -2018,9 +2207,18 @@
     );
     autoBtn.setAttribute('aria-pressed', state.prefs.autoMode ? 'true' : 'false');
 
-    const curSize = getSpriteSize();
+    const themeToggleBtn = makeSmallBtn(
+      state.prefs.theme === 'light' ? 'Theme: Light' : 'Theme: Dark',
+      '',
+      () => {
+        const next = state.prefs.theme === 'light' ? 'dark' : 'light';
+        savePrefs({ theme: next });
+        applyPrefsToDom();
+        renderMenuBubble();
+      }
+    );
     const reduceBtn = makeSmallBtn(
-      `[ Reduce motion: ${state.prefs.reduceMotion ? 'ON' : 'OFF'} ]`,
+      `Calm: ${state.prefs.reduceMotion ? 'ON' : 'OFF'}`,
       state.prefs.reduceMotion ? 'primary' : '',
       () => {
         savePrefs({ reduceMotion: !state.prefs.reduceMotion });
@@ -2030,21 +2228,12 @@
     );
     reduceBtn.setAttribute('aria-pressed', state.prefs.reduceMotion ? 'true' : 'false');
 
-    const sizeRow = el('div', { className: 'action-row', style: { marginTop: '8px', alignItems: 'center' } }, [
-      el('span', { textContent: 'Size:', style: { fontSize: '13px', color: 'var(--text-muted)', fontWeight: '600' } }),
-      ...VALID_SPRITE_SIZES.map((sz) => {
-        const b = makeSmallBtn(`[${sz}px]`, curSize === sz ? 'primary' : '', () => {
-          savePrefs({ spriteSize: sz });
-          applyPrefsToDom();
-          renderMenuBubble();
-        });
-        b.setAttribute('aria-pressed', curSize === sz ? 'true' : 'false');
-        return b;
-      }),
+    const bottomRow = el('div', { className: 'action-row', style: { marginTop: '6px', alignItems: 'center' } }, [
+      themeToggleBtn,
       reduceBtn,
       ...(state.stickyOutcome
         ? [
-          makeSmallBtn('[ Dismiss alert ]', '', () => {
+          makeSmallBtn('Clear alert', '', () => {
             clearStickyOutcome();
             restoreUnderlyingState();
             renderMenuBubble();
@@ -2054,31 +2243,28 @@
     ]);
 
     setBubbleContent(
-      buildBubbleHeader(state.prefs.autoMode ? 'Auto hover ON' : 'Terminal companion'),
+      buildBubbleHeader('Quick menu'),
       el('div', { className: 'bubble-body' }, [
         el('div', { className: 'menu-grid' }, [
-          makeMenuBtn('[ Check page ]', 'accent', () => runUrlCheck(window.location.href)),
-          makeMenuBtn('[ Inspect Shift+0 ]', '', () => setInspectMode(true)),
-          makeMenuBtn('[ Link / cmd ]', '', () => renderLinkPromptBubble()),
-          makeMenuBtn('[ Selection ]', '', () => {
+          makeMenuBtn('Check site', 'accent', () => runUrlCheck(window.location.href)),
+          makeMenuBtn('Scan screen', '', () => runSmartHotkeyScan()),
+          makeMenuBtn('Pick link', '', () => setInspectMode(true)),
+          makeMenuBtn('Check link', '', () => renderLinkPromptBubble()),
+          makeMenuBtn('Check text', '', () => {
             const sel = (window.getSelection && window.getSelection().toString().trim()) || '';
             if (!sel) {
-              renderError('Highlight some text or a link on the page first, then click "Selection".', 'idle');
+              renderError('Highlight some text or a link first.', 'idle');
               return;
             }
             if (/^https?:\/\/\S+$/i.test(sel)) runUrlCheck(sel);
             else runSmsOrTextCheck(sel);
           }),
-          makeMenuBtn('[ Get report ]', '', () => executeCommandInput('get report', 'bubble')),
-          makeMenuBtn('[ Explain risk ]', '', () => executeCommandInput('explain', 'bubble')),
+          makeMenuBtn('Last result', '', () => executeCommandInput('get report', 'bubble')),
+          makeMenuBtn('Why score?', '', () => executeCommandInput('explain', 'bubble')),
           autoBtn,
-          makeMenuBtn('Test mode', '', () => startStageDemo()),
-          makeMenuBtn('[ Open chat ]', '', () => renderChatBubble()),
+          makeMenuBtn('Ask Kitsune', '', () => renderChatBubble()),
         ]),
-        sizeRow,
-        el('div', { className: 'footer-note' }, [
-          el('span', { textContent: 'Shift+0 inspect · Drag fox · Esc close' }),
-        ]),
+        bottomRow,
       ])
     );
   }
@@ -2095,18 +2281,16 @@
 
   function renderThinking(message) {
     openBubble('thinking');
-    const verbs = ['Sniffing', 'Tracking', 'Pouncing', 'Digging'];
-    const verb = state.prefs.reduceMotion ? 'Scanning' : verbs[Math.floor(Date.now() / 600) % verbs.length];
     setBubbleContent(
-      buildBubbleHeader(`${verb}…`),
+      buildBubbleHeader('Scanning…'),
       el('div', { className: 'bubble-body' }, [
         el('div', { className: 'transcript-line' }, [
           el('span', { className: 't-bullet', textContent: '*' }),
-          el('span', { textContent: `${verb}…`, style: { color: 'var(--accent)', fontWeight: '700' } }),
+          el('span', { textContent: 'Scanning…', style: { color: 'var(--accent)', fontWeight: '700' } }),
         ]),
         el('div', { className: 'target-line', textContent: message }),
         el('div', { className: 'action-row' }, [
-          makeSmallBtn('[ Back to menu ]', '', renderMenuBubble),
+          makeSmallBtn('Back', '', renderMenuBubble),
         ]),
       ])
     );
@@ -2249,15 +2433,15 @@
   function renderVerdictBubble(rec) {
     openBubble('verdict');
     const tierClass = rec.isThreat ? (rec.score >= 80 ? 'danger' : 'warning') : rec.score >= 30 ? 'warning' : 'safe';
+    const friendlyVerdict = humanizeOverlayVerdict(rec.verdict, rec.isThreat, rec.score);
 
-    const copyBtn = makeSmallBtn('[ Copy .md ]', '', () => copyReport(rec, copyBtn));
-    const dlBtn = makeSmallBtn('[ Download .md ]', '', () => downloadMarkdown(rec));
-    const detailsBtn = makeSmallBtn('[ Details ]', 'primary', () => runDetailsOrExplain(rec, false));
-    const menuBtn = makeSmallBtn('[ Menu ]', '', renderMenuBubble);
+    const detailsBtn = makeSmallBtn('Why?', 'primary', () => runDetailsOrExplain(rec, false));
+    const deepBtn = makeSmallBtn('Detailed Reason', '', () => runDetailsOrExplain(rec, false, true));
+    const menuBtn = makeSmallBtn('Menu', '', renderMenuBubble);
 
     const actions = [];
     if (rec.kind === 'url' && (rec.fromInspect || rec.linkEl)) {
-      const openBtn = makeSmallBtn('[ Open anyway ]', '', () => {
+      const openBtn = makeSmallBtn('Open', '', () => {
         const isSafeOrLow = !rec.isThreat && rec.score < 40;
         if (!isSafeOrLow) {
           renderConfirmOpenPrompt(rec);
@@ -2266,43 +2450,44 @@
         window.open(rec.target, '_blank', 'noopener,noreferrer');
       });
       const blockBtn = makeSmallBtn(
-        rec.linkEl && rec.linkEl.dataset.phBlocked === '1' ? '[ Blocked ]' : '[ Block ]',
+        rec.linkEl && rec.linkEl.dataset.phBlocked === '1' ? 'Blocked' : 'Block',
         'danger-outline',
         () => {
           if (rec.linkEl) blockAnchorElement(rec.linkEl, rec.verdict);
-          blockBtn.textContent = '[ Blocked ]';
+          blockBtn.textContent = 'Blocked';
           blockBtn.disabled = true;
         }
       );
       if (rec.linkEl && rec.linkEl.dataset.phBlocked === '1') blockBtn.disabled = true;
-      actions.push(openBtn, copyBtn, blockBtn, detailsBtn);
+      actions.push(openBtn, blockBtn, deepBtn);
       if (state.inspectMode) {
-        actions.push(makeSmallBtn('[ Inspect next ]', '', renderInspectHintBubble));
+        actions.push(makeSmallBtn('Next', '', renderInspectHintBubble));
       } else {
         actions.push(menuBtn);
       }
     } else {
-      actions.push(detailsBtn, copyBtn, dlBtn, menuBtn);
+      actions.push(detailsBtn, deepBtn, menuBtn);
     }
 
+    const kindTitle = rec.kind === 'screenshot'
+      ? `${rec.platform || 'Screen'} Scan`
+      : rec.kind === 'url'
+        ? 'Website Safety'
+        : rec.kind === 'sms'
+          ? 'Text Safety'
+          : 'Safety Check';
     const bodyChildren = [
-      el('div', { className: 'transcript-line' }, [
-        el('span', { className: 't-bullet', textContent: '\u25cf' }),
-        el('span', { textContent: `Analyzing ${rec.kind.toUpperCase()}:` }),
-        el('span', { className: 'score-pill', textContent: rec.target }),
+      el('div', { className: 'verdict-row' }, [
+        el('span', { className: `badge ${tierClass}`, textContent: `${friendlyVerdict} · ${rec.score}% risk` }),
       ]),
-      el('div', { className: 'transcript-line' }, [
-        el('span', { className: 't-branch', textContent: '\u2514' }),
-        el('span', { className: `badge ${tierClass}`, textContent: `${rec.verdict} (${rec.score}%)` }),
-      ]),
-      el('div', { className: `risk-text-bar ${tierClass}`, textContent: formatOverlayRiskBar(rec.score, rec.verdict) }),
+      el('div', { className: 'target-line', textContent: rec.target }),
     ];
 
     if (rec.lookalike) {
       bodyChildren.push(
         el('div', {
           className: 'lookalike-box',
-          textContent: `[!] Lookalike: mimics ${rec.lookalike.matched_brand} (${rec.lookalike.official_domain}) via ${rec.lookalike.technique}`,
+          textContent: `Fake site mimicking ${rec.lookalike.matched_brand} (real: ${rec.lookalike.official_domain})`,
         })
       );
     }
@@ -2311,10 +2496,10 @@
       el(
         'ul',
         { className: 'reasons-list' },
-        rec.reasons.slice(0, 3).map((r) => {
+        rec.reasons.slice(0, 2).map((r) => {
           const sig = classifyOverlaySignal(r, rec);
           return el('li', {}, [
-            el('span', { className: `sig-prefix ${sig.cls}`, textContent: sig.prefix }),
+            el('span', { className: `sig-prefix ${sig.cls}`, textContent: sig.cls === 'sig-risk' ? '• ' : sig.cls === 'sig-safe' ? '✓ ' : '• ' }),
             el('span', { textContent: r }),
           ]);
         })
@@ -2323,79 +2508,254 @@
     );
 
     setBubbleContent(
-      buildBubbleHeader(`${rec.kind.toUpperCase()} transcript`),
+      buildBubbleHeader(kindTitle),
       el('div', { className: 'bubble-body' }, bodyChildren)
     );
   }
 
   function renderDetailsBubble(rec) {
     openBubble('details');
-    const copyBtn = makeSmallBtn('[ Copy .md ]', '', () => copyReport(rec, copyBtn));
-    const dlBtn = makeSmallBtn('[ Download .md ]', '', () => downloadMarkdown(rec));
-    const backBtn = makeSmallBtn('[ Summary ]', '', () => renderVerdictBubble(rec));
-    const chatBtn = makeSmallBtn('[ Chat ]', '', renderChatBubble);
+    const copyBtn = makeSmallBtn('Copy', '', () => copyReport(rec, copyBtn));
+    const backBtn = makeSmallBtn('Back', 'primary', () => renderVerdictBubble(rec));
+    const deepBtn = makeSmallBtn('Detailed Reason', '', () => runDetailsOrExplain(rec, false, true));
+    const chatBtn = makeSmallBtn('Ask', '', renderChatBubble);
+    const friendlyVerdict = humanizeOverlayVerdict(rec.verdict, rec.isThreat, rec.score);
 
-    const items = [
-      el('div', { className: 'target-line', textContent: `${rec.verdict} (${rec.score}% Risk) — ${rec.target}` }),
-    ];
+    const items = [];
 
     if (rec.explain) {
-      const riskFeats = (rec.explain.toward_phishing || []).slice(0, 4);
-      const safeFeats = (rec.explain.toward_legitimate || []).slice(0, 3);
+      const cleanRisk = (rec.explain.toward_phishing || []).filter((f) => !isNoiseFeature(f.feature));
+      const cleanSafe = (rec.explain.toward_legitimate || []).filter((f) => !isNoiseFeature(f.feature));
+      const riskFeats = (cleanRisk.length ? cleanRisk : (rec.explain.toward_phishing || [])).slice(0, 3);
+      const safeFeats = cleanSafe.slice(0, 1);
+
       items.push(
         el('div', { className: 'xai-block' }, [
           el('div', {
             className: 'xai-title',
-            textContent: `Explainable AI · ${Math.round((rec.explain.phishing_probability || 0) * 100)}% probability`,
+            textContent: `${friendlyVerdict} (${rec.score}% risk)`,
           }),
           ...riskFeats.map((f) =>
             el('div', { className: 'xai-item' }, [
-              el('span', { textContent: f.feature }),
-              el('span', { className: 'xai-val-risk', textContent: `+${f.contribution}` }),
+              el('span', { textContent: humanizeOverlayFeature(f.feature) }),
+              el('span', { className: 'xai-val-risk', textContent: Number(f.contribution) >= 1.5 ? 'High' : 'Risk' }),
             ])
           ),
           ...safeFeats.map((f) =>
             el('div', { className: 'xai-item' }, [
-              el('span', { textContent: f.feature }),
-              el('span', { className: 'xai-val-safe', textContent: String(f.contribution) }),
+              el('span', { textContent: humanizeOverlayFeature(f.feature) }),
+              el('span', { className: 'xai-val-safe', textContent: 'Safe' }),
             ])
           ),
         ])
+      );
+    }
+
+    if (rec.reasons && rec.reasons.length) {
+      items.push(
+        el(
+          'ul',
+          { className: 'reasons-list' },
+          rec.reasons.slice(0, 2).map((r) => {
+            const sig = classifyOverlaySignal(r, rec);
+            return el('li', {}, [
+              el('span', { className: `sig-prefix ${sig.cls}`, textContent: sig.cls === 'sig-risk' ? '• ' : '✓ ' }),
+              el('span', { textContent: r }),
+            ]);
+          })
+        )
       );
     }
 
     if (rec.detailed && Array.isArray(rec.detailed.layer_results)) {
-      items.push(
-        el('div', { className: 'xai-block' }, [
-          el('div', { className: 'xai-title', textContent: 'Detection Layers' }),
-          ...rec.detailed.layer_results.map((lr) =>
-            el('div', { className: 'xai-item' }, [
-              el('span', { textContent: lr.layer || 'Layer' }),
-              el('span', { textContent: `${Math.round(lr.risk_score || 0)}%` }),
-            ])
+      const techBox = el('details', { className: 'tech-details' }, [
+        el('summary', { textContent: `All checks (${rec.detailed.layer_results.length})` }),
+        ...rec.detailed.layer_results.map((lr) =>
+          el('div', { className: 'xai-item' }, [
+            el('span', { textContent: humanizeOverlayLayer(lr.layer) }),
+            el('span', { textContent: `${Math.round(lr.risk_score || 0)}%` }),
+          ])
+        ),
+      ]);
+      items.push(techBox);
+    }
+
+    items.push(el('div', { className: 'action-row' }, [backBtn, deepBtn, copyBtn, chatBtn]));
+
+    setBubbleContent(
+      buildBubbleHeader('Why This Score'),
+      el('div', { className: 'bubble-body' }, items)
+    );
+  }
+
+  function describeFeatureInDepth(feat) {
+    const raw = String(feat || '');
+    const colon = raw.indexOf(':');
+    const kind = colon === -1 ? '' : raw.slice(0, colon);
+    const name = colon === -1 ? raw : raw.slice(colon + 1);
+    const detailsMap = {
+      host_entropy: 'The site name mixes unusual characters or patterns. Scam sites often generate random web names.',
+      url_entropy: 'The full web link has irregular character patterns common in temporary scam links.',
+      url_length: 'Very long links are sometimes used to hide real destinations or tracking tokens.',
+      host_length: 'Long domain names can indicate extra spoof words added to trick users.',
+      n_digits_ratio: 'A high number of digits inside a link often points to auto-generated URLs or IDs.',
+      has_port: 'The link specifies a non-standard server port instead of normal web traffic.',
+      suspicious_tld: 'The web ending (.tk, .xyz, .top, etc.) is frequently abused by disposable phishing pages.',
+      is_ip: 'Uses raw IP numbers instead of a registered website name — a major warning sign.',
+      has_https: 'Uses encrypted HTTPS connection between your browser and the site.',
+      is_https: 'Uses encrypted HTTPS connection.',
+    };
+    if (kind === 'lex' && detailsMap[name]) {
+      return `${humanizeOverlayFeature(raw)} — ${detailsMap[name]}`;
+    }
+    if (kind === 'word') {
+      return `Contains keyword "${name}" — the AI checks common web words that frequently appear in phishing vs. safe links.`;
+    }
+    return `${humanizeOverlayFeature(raw)} — contributed to how the AI judged this web address.`;
+  }
+
+  function renderDeepReasonBubble(rec) {
+    openBubble('deep');
+    const backBtn = makeSmallBtn('Summary', 'primary', () => renderVerdictBubble(rec));
+    const whyBtn = makeSmallBtn('Quick Why', '', () => renderDetailsBubble(rec));
+    const copyBtn = makeSmallBtn('Copy', '', () => copyReport(rec, copyBtn));
+    const friendlyVerdict = humanizeOverlayVerdict(rec.verdict, rec.isThreat, rec.score);
+
+    const tierMeaning = rec.score >= 80
+      ? 'This item triggered critical danger indicators and strongly resembles a phishing or scam attempt. Do not enter passwords, OTPs, or payment details.'
+      : rec.isThreat || rec.score >= 50
+        ? 'Multiple suspicious patterns were found. Treat links, forms, or urgent requests here with high caution.'
+        : rec.score >= 30
+          ? 'Most checks passed, though a few minor clues (like hosting style or link length) raised slight caution.'
+          : 'Overall safety is good. Even safe sites can carry small baseline points for technical patterns like link length or hosting domain, so staying under 30% means no dangerous phishing traits were found.';
+
+    const sections = [
+      el('div', { className: 'xai-block' }, [
+        el('div', { className: 'xai-title', textContent: `${friendlyVerdict} · ${rec.score}% Overall Risk` }),
+        el('p', { className: 'deep-p', textContent: tierMeaning }),
+        el('div', { className: 'target-line', style: { marginBottom: '0' }, textContent: rec.target }),
+      ]),
+    ];
+
+    if (rec.lookalike) {
+      sections.push(
+        el('div', { className: 'deep-section' }, [
+          el('div', { className: 'deep-h', textContent: 'Fake Brand / Lookalike Analysis' }),
+          el('p', {
+            className: 'deep-p',
+            textContent: `This web address closely imitates ${rec.lookalike.matched_brand} using "${rec.lookalike.technique}". The verified real site is ${rec.lookalike.official_domain}.`,
+          }),
+        ])
+      );
+    }
+
+    if (rec.kind === 'screenshot') {
+      sections.push(
+        el('div', { className: 'deep-section' }, [
+          el('div', { className: 'deep-h', textContent: `Screenshot Scan (${rec.platform || 'Screen'})` }),
+          el('p', {
+            className: 'deep-p',
+            textContent: rec.sender
+              ? `Read screen text via ${(rec.sourceUsed || 'OCR').replace('_', ' ')}. Detected sender: ${rec.sender}.`
+              : `Read visible screen text via ${(rec.sourceUsed || 'OCR').replace('_', ' ')}.`,
+          }),
+          ...(rec.ocrText ? [el('div', { className: 'ocr-preview', textContent: rec.ocrText.slice(0, 600) })] : []),
+        ])
+      );
+      if (rec.extractedUrls && rec.extractedUrls.length) {
+        sections.push(
+          el('div', { className: 'deep-section' }, [
+            el('div', { className: 'deep-h', textContent: `Links Found on Screen (${rec.extractedUrls.length})` }),
+            el(
+              'ul',
+              { className: 'deep-list' },
+              rec.extractedUrls.map((u) =>
+                el('li', {
+                  textContent: `${u.url} — ${Math.round(u.risk_score || 0)}% risk (${(u.reasons || []).slice(0, 2).join('; ') || (u.is_suspicious ? 'Suspicious' : 'Clean')})`,
+                })
+              )
+            ),
+          ])
+        );
+      }
+    }
+
+    const allReasons = [
+      ...(rec.detailedReasons || []),
+      ...(rec.reasons || []),
+    ];
+    const uniqueReasons = Array.from(new Set(allReasons.filter(Boolean)));
+    if (uniqueReasons.length) {
+      sections.push(
+        el('div', { className: 'deep-section' }, [
+          el('div', { className: 'deep-h', textContent: 'Every Finding & Triggered Rule' }),
+          el('ul', { className: 'deep-list' }, uniqueReasons.map((r) => el('li', { textContent: r }))),
+        ])
+      );
+    }
+
+    if (rec.explain) {
+      const riskFeats = (rec.explain.toward_phishing || []).filter((f) => !isNoiseFeature(f.feature)).slice(0, 4);
+      const safeFeats = (rec.explain.toward_legitimate || []).filter((f) => !isNoiseFeature(f.feature)).slice(0, 3);
+      if (riskFeats.length || safeFeats.length) {
+        sections.push(
+          el('div', { className: 'deep-section' }, [
+            el('div', { className: 'deep-h', textContent: 'Detailed AI Signal Breakdown' }),
+            ...(riskFeats.length
+              ? [
+                el('p', { className: 'deep-p', style: { color: 'var(--danger)', fontWeight: '700' }, textContent: 'Risk factors noticed:' }),
+                el('ul', { className: 'deep-list' }, riskFeats.map((f) => el('li', { textContent: describeFeatureInDepth(f.feature) }))),
+              ]
+              : []),
+            ...(safeFeats.length
+              ? [
+                el('p', { className: 'deep-p', style: { color: 'var(--safe)', fontWeight: '700' }, textContent: 'Safety signals noticed:' }),
+                el('ul', { className: 'deep-list' }, safeFeats.map((f) => el('li', { textContent: describeFeatureInDepth(f.feature) }))),
+              ]
+              : []),
+          ])
+        );
+      }
+    }
+
+    if (rec.detailed && Array.isArray(rec.detailed.layer_results) && rec.detailed.layer_results.length) {
+      sections.push(
+        el('div', { className: 'deep-section' }, [
+          el('div', { className: 'deep-h', textContent: `All ${rec.detailed.layer_results.length} Security Check Layers` }),
+          el(
+            'ul',
+            { className: 'deep-list' },
+            rec.detailed.layer_results.map((lr) => {
+              const flagText = Array.isArray(lr.flags) && lr.flags.length ? `: ${lr.flags.join('; ')}` : ': No threats flagged';
+              return el('li', { textContent: `${humanizeOverlayLayer(lr.layer)} (${Math.round(lr.risk_score || 0)}% risk)${flagText}` });
+            })
           ),
         ])
       );
     }
 
-    items.push(
-      el(
-        'ul',
-        { className: 'reasons-list' },
-        rec.reasons.slice(0, 5).map((r) => {
-          const sig = classifyOverlaySignal(r, rec);
-          return el('li', {}, [
-            el('span', { className: `sig-prefix ${sig.cls}`, textContent: sig.prefix }),
-            el('span', { textContent: r }),
-          ]);
-        })
-      ),
-      el('div', { className: 'action-row' }, [backBtn, copyBtn, dlBtn, chatBtn])
+    const advice = (rec.recommendations && rec.recommendations.length)
+      ? rec.recommendations
+      : rec.isThreat
+        ? [
+          'Do not click login, payment, or KYC links from this page/message.',
+          'Never share passwords, PINs, or OTPs.',
+          'If you already shared money or OTP in India, call 1930 or visit cybercrime.gov.in immediately.',
+        ]
+        : [
+          'This looks safe, though always double-check the web address before entering passwords or banking details.',
+        ];
+    sections.push(
+      el('div', { className: 'deep-section' }, [
+        el('div', { className: 'deep-h', textContent: 'Recommended Next Steps' }),
+        el('ul', { className: 'deep-list' }, advice.map((a) => el('li', { textContent: a }))),
+      ]),
+      el('div', { className: 'action-row', style: { marginTop: '6px' } }, [backBtn, whyBtn, copyBtn])
     );
 
     setBubbleContent(
-      buildBubbleHeader('Detailed breakdown'),
-      el('div', { className: 'bubble-body' }, items)
+      buildBubbleHeader('Detailed Reason'),
+      el('div', { className: 'bubble-body' }, sections)
     );
   }
 
@@ -2583,6 +2943,15 @@
       toggleFromButton();
     });
 
+    window.addEventListener('ph-kitsune-toggle', () => {
+      if (state.prefs.hidden) {
+        savePrefs({ hidden: false, minimized: false });
+        applyPrefsToDom();
+      }
+      if (state.view === 'closed') renderMenuBubble();
+      else closeBubble();
+    });
+
     window.addEventListener('resize', applyPosition);
 
     function isEditableTarget(e) {
@@ -2616,6 +2985,9 @@
         if (e.code === 'Digit0' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           setInspectMode(!state.inspectMode);
+        } else if (e.code === 'Digit9' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          runSmartHotkeyScan();
         }
       },
       true

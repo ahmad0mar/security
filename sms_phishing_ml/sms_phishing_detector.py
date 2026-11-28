@@ -15,16 +15,18 @@ from __future__ import annotations
 import math
 import os
 import re
-from typing import Any, Callable
+from typing import TYPE_CHECKING, Any, Callable
 
 import joblib
 import numpy as np
-import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.svm import LinearSVC
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 VALID_LABELS = ("ham", "spam", "smishing")
 
@@ -177,6 +179,7 @@ class SMSPhishingDetector:
 
     def create_sample_dataset(self) -> pd.DataFrame:
         """Starter dataset used when no external sms.csv has been trained yet."""
+        import pandas as pd
         rows = [
             # smishing
             ("URGENT: Your bank account is suspended. Verify KYC immediately at http://example-kyc-check.invalid/login", "smishing"),
@@ -249,6 +252,7 @@ class SMSPhishingDetector:
 
     def train_from_csv(self, csv_path: str | None = None, max_features: int = 5000) -> dict[str, Any]:
         """Train and persist the SMS classifier from a CSV file."""
+        import pandas as pd
         target = csv_path or self.dataset_path
         if not os.path.isfile(target):
             raise FileNotFoundError(f"SMS dataset not found: {target}")

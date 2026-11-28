@@ -7,46 +7,44 @@
 </head>
 <body>
   <div class="popup-shell">
-    <!-- Top Bordered Header Box -->
+    <!-- Header Box -->
     <header class="term-box">
-      <span class="term-box-title accent">┌─ PHISHINGHUNTER CLI ─────────────────┐</span>
       <div class="header-row">
         <div class="fox-frame">
-          <img src="assets/kitsune_sprites/idle.png" alt="Kitsune Guard fox sprite" width="48" height="48">
+          <img src="assets/kitsune_sprites/idle.png" alt="Kitsune Guard fox" width="36" height="36">
         </div>
         <div class="header-meta">
           <div class="title">Kitsune Guard</div>
-          <div class="subtitle">Multi-layer Threat Extension v2.1</div>
+          <div class="subtitle">Link &amp; Scam Checker</div>
         </div>
-        <button type="button" class="btn btn-small" id="popupThemeToggle" aria-label="Toggle popup theme">[ Theme: Dark ]</button>
+        <button type="button" class="btn btn-small" id="popupThemeToggle" aria-label="Toggle popup theme">Theme: Dark</button>
       </div>
     </header>
 
-    <!-- Bracketed Navigation Tabs -->
+    <!-- Navigation Tabs -->
     <nav class="nav-tabs" role="tablist" aria-label="Popup tabs">
-      <button type="button" role="tab" class="nav-tab active" data-tab="scan">[ SCAN ]</button>
-      <button type="button" role="tab" class="nav-tab" data-tab="email">[ EMAIL ]</button>
-      <button type="button" role="tab" class="nav-tab" data-tab="history">[ HISTORY ]</button>
-      <button type="button" role="tab" class="nav-tab" data-tab="settings">[ SETTINGS ]</button>
-      <button type="button" role="tab" class="nav-tab" data-tab="help">[ HELP ]</button>
+      <button type="button" role="tab" class="nav-tab active" data-tab="scan">Check</button>
+      <button type="button" role="tab" class="nav-tab" data-tab="email">Email</button>
+      <button type="button" role="tab" class="nav-tab" data-tab="history">History</button>
+      <button type="button" role="tab" class="nav-tab" data-tab="settings">Settings</button>
+      <button type="button" role="tab" class="nav-tab" data-tab="help">Help</button>
     </nav>
 
     <!-- SCAN TAB -->
     <section id="scan-tab" class="tab-content active">
       <div class="term-box">
-        <span class="term-box-title">┌─ PROTECTION ───────┐</span>
         <div class="protection-status">
           <div class="protection-info">
             <div>
               <div class="protection-text">
                 <span class="monitoring-indicator active"></span>
-                <span>Real-time Protection</span>
+                <span>Auto Protection</span>
               </div>
-              <div class="protection-subtext">Active tab URL monitoring</div>
+              <div class="protection-subtext">Checks websites automatically</div>
             </div>
           </div>
           <div class="toggle-switch">
-            <input type="checkbox" id="protectionToggle" checked aria-label="Toggle real-time protection">
+            <input type="checkbox" id="protectionToggle" checked aria-label="Toggle auto protection">
             <span class="toggle-slider"></span>
           </div>
         </div>
@@ -54,15 +52,15 @@
 
       <div id="loading">
         <div class="spinner"></div>
-        <span>* Sniffing current tab…</span>
+        <span>Checking this website…</span>
       </div>
 
       <div id="result" style="display:none;">
-        <span class="term-box-title accent">┌─ SCAN TRANSCRIPT ──┐</span>
+        <span class="term-box-title accent">Website Result</span>
         <div class="status-line">
           <div class="result-status">
-            <span id="statusIcon" class="status-icon status-unknown">[i]</span>
-            <span id="statusText" class="status-text">Scanning...</span>
+            <span id="statusIcon" class="status-icon status-unknown">●</span>
+            <span id="statusText" class="status-text">Checking…</span>
           </div>
         </div>
         <div id="reason" class="reason"></div>
@@ -71,29 +69,29 @@
           <div id="riskBar" class="risk-bar">
             <div id="riskFill" class="risk-fill"></div>
           </div>
-          <div id="riskText" class="risk-text">RISK [----------] 0%  SAFE</div>
+          <div id="riskText" class="risk-text">SCORE [----------] 0%  SAFE</div>
         </div>
 
         <div id="details" class="details"></div>
 
         <div id="sourceCodeAnalysis" style="display:none;">
-          <div class="source-code-warning">[!] Source Code Analysis Detected Threats:</div>
+          <div class="source-code-warning">Hidden Page Warnings:</div>
           <div class="threat-list">
-            <div class="threat-item">[!] <span class="warning-detail">Suspicious function detected</span></div>
+            <div class="threat-item"><span class="warning-detail">Suspicious code found on page</span></div>
           </div>
           <div class="code-details"></div>
         </div>
 
         <div class="report-section">
-          <div class="report-title">Feedback / Accuracy:</div>
+          <div class="report-title">Was this right?</div>
           <div class="report-buttons">
-            <button type="button" class="btn btn-small btn-success" id="reportSafe">[ Mark Safe ]</button>
-            <button type="button" class="btn btn-small btn-danger" id="reportPhishing">[ Report Phishing ]</button>
+            <button type="button" class="btn btn-small btn-success" id="reportSafe">Looks Safe</button>
+            <button type="button" class="btn btn-small btn-danger" id="reportPhishing">Report Scam</button>
           </div>
         </div>
 
         <div class="action-buttons">
-          <button type="button" id="detailedAnalysis" class="btn btn-primary">[ Deep Scan ]</button>
+          <button type="button" id="detailedAnalysis" class="btn btn-primary">Full Check</button>
         </div>
         <div id="layerResults" class="layer-results"></div>
         <div id="additionalInfo" class="additional-details"></div>
@@ -101,21 +99,21 @@
 
       <div id="error" class="error" style="display:none;">
         <div class="error-content">
-          <div class="error-message">[!] Analysis Error</div>
-          <div class="error-details">Ensure PhishingHunter API server is running on localhost:5000.</div>
-          <button id="retry" class="btn btn-primary" type="button">[ Retry ]</button>
+          <div class="error-message">Could not check page</div>
+          <div class="error-details">Make sure PhishingHunter is running on localhost:5000.</div>
+          <button id="retry" class="btn btn-primary" type="button">Try Again</button>
         </div>
       </div>
 
       <!-- Check SMS Box -->
       <div class="term-box" id="smsCheckBox">
-        <span class="term-box-title">┌─ CHECK SMS / TEXT ─┐</span>
+        <span class="term-box-title">Check Text / SMS</span>
         <div class="form-group">
-          <label for="smsInput">&gt; Paste suspicious SMS or UPI lure:</label>
-          <textarea id="smsInput" class="form-textarea" rows="3" placeholder="URGENT: Your bank KYC will be blocked today..."></textarea>
+          <label for="smsInput">Paste a suspicious text message:</label>
+          <textarea id="smsInput" class="form-textarea" rows="2" placeholder="URGENT: Your bank KYC will be blocked today..."></textarea>
         </div>
         <div class="action-buttons">
-          <button type="button" id="checkSmsBtn" class="btn btn-primary">[ Check SMS ]</button>
+          <button type="button" id="checkSmsBtn" class="btn btn-primary">Check Text</button>
         </div>
         <div id="smsResult" class="sms-result-box" style="display:none;">
           <div id="smsResultHeader" style="font-weight:700;margin-bottom:4px;"></div>
@@ -126,20 +124,20 @@
       </div>
 
       <div class="action-buttons">
-        <button type="button" id="reportIssue" class="btn">[ Report Issue ]</button>
+        <button type="button" id="reportIssue" class="btn">Report Problem</button>
       </div>
     </section>
 
     <!-- EMAIL TAB -->
     <section id="email-tab" class="tab-content">
       <div class="term-box">
-        <span class="term-box-title">┌─ EMAIL ANALYSIS ───┐</span>
+        <span class="term-box-title">Check Email</span>
         <div class="form-group">
           <label for="senderEmail">Sender Email:</label>
           <div class="input-with-copy">
             <input type="email" id="senderEmail" placeholder="sender@example.com" class="form-input">
             <button type="button" class="copy-btn btn-small" data-field="senderEmail" title="Copy sender">
-              <span class="copy-icon">[Cp]</span>
+              <span class="copy-icon">Copy</span>
             </button>
           </div>
         </div>
@@ -148,38 +146,38 @@
           <div class="input-with-copy">
             <input type="text" id="emailSubject" placeholder="Email subject line" class="form-input">
             <button type="button" class="copy-btn btn-small" data-field="emailSubject" title="Copy subject">
-              <span class="copy-icon">[Cp]</span>
+              <span class="copy-icon">Copy</span>
             </button>
           </div>
         </div>
         <div class="form-group">
-          <label for="emailContent">Email Content:</label>
+          <label for="emailContent">Message:</label>
           <div class="input-with-copy">
-            <textarea id="emailContent" placeholder="Paste email body..." class="form-textarea" rows="5"></textarea>
+            <textarea id="emailContent" placeholder="Paste email body..." class="form-textarea" rows="4"></textarea>
             <button type="button" class="copy-btn btn-small" data-field="emailContent" title="Copy body">
-              <span class="copy-icon">[Cp]</span>
+              <span class="copy-icon">Copy</span>
             </button>
           </div>
         </div>
         <div class="action-buttons">
-          <button type="button" id="analyzeEmail" class="btn btn-primary">[ Analyze Email ]</button>
-          <button type="button" id="quickEmailCheck" class="btn">[ Quick Check ]</button>
-          <button type="button" id="getCurrentEmail" class="btn">[ Grab Page Email ]</button>
-          <button type="button" id="debugEmailDetection" class="btn-debug">[ Debug ]</button>
-          <button type="button" id="forceEmailDetection" class="btn-debug">[ Detect ]</button>
-          <button type="button" id="forceRefreshEmailDetection" class="btn-debug">[ Refresh ]</button>
+          <button type="button" id="analyzeEmail" class="btn btn-primary">Check Email</button>
+          <button type="button" id="quickEmailCheck" class="btn">Quick Check</button>
+          <button type="button" id="getCurrentEmail" class="btn">Grab Open Email</button>
+          <button type="button" id="debugEmailDetection" class="btn-debug" hidden>Debug</button>
+          <button type="button" id="forceEmailDetection" class="btn-debug" hidden>Detect</button>
+          <button type="button" id="forceRefreshEmailDetection" class="btn-debug">Refresh</button>
         </div>
       </div>
 
       <div id="emailResult" style="display:none;">
-        <span class="term-box-title accent">┌─ EMAIL TRANSCRIPT ─┐</span>
+        <span class="term-box-title accent">Email Result</span>
         <div class="status-line">
           <div class="result-status">
-            <span id="emailStatusIcon" class="status-icon status-unknown">[i]</span>
-            <span id="emailStatusText" class="status-text">Analyzing...</span>
+            <span id="emailStatusIcon" class="status-icon status-unknown">●</span>
+            <span id="emailStatusText" class="status-text">Checking...</span>
           </div>
-          <button type="button" class="copy-result-btn btn-small" title="Copy analysis results">
-            <span class="copy-icon">[ Copy ]</span>
+          <button type="button" class="copy-result-btn btn-small" title="Copy results">
+            <span class="copy-icon">Copy</span>
           </button>
         </div>
         <div id="emailReason" class="reason"></div>
@@ -187,82 +185,82 @@
           <div id="emailRiskBar" class="risk-bar">
             <div id="emailRiskFill" class="risk-fill"></div>
           </div>
-          <div id="emailRiskText" class="risk-text">RISK [----------] 0%  SAFE</div>
+          <div id="emailRiskText" class="risk-text">SCORE [----------] 0%  SAFE</div>
         </div>
         <div id="emailDetails" class="details"></div>
         <div id="emailAnalysisBreakdown" class="layer-results" style="display:none;">
-          <div class="analysis-section"><h4>Sender Analysis</h4><div id="senderAnalysis"></div></div>
-          <div class="analysis-section"><h4>Content Analysis</h4><div id="contentAnalysis"></div></div>
-          <div class="analysis-section"><h4>AI Analysis</h4><div id="aiAnalysis"></div></div>
-          <div class="analysis-section"><h4>Pattern Detection</h4><div id="patternAnalysis"></div></div>
+          <div class="analysis-section"><h4>Sender Check</h4><div id="senderAnalysis"></div></div>
+          <div class="analysis-section"><h4>Text Check</h4><div id="contentAnalysis"></div></div>
+          <div class="analysis-section"><h4>AI Check</h4><div id="aiAnalysis"></div></div>
+          <div class="analysis-section"><h4>Scam Clues</h4><div id="patternAnalysis"></div></div>
         </div>
         <div id="emailRecommendations" class="recommendations-section" style="display:none;">
-          <h4>Recommendations</h4>
+          <h4>What To Do</h4>
           <div id="recommendationsList"></div>
         </div>
         <div class="report-section">
           <div class="report-buttons">
-            <button type="button" class="btn btn-small btn-success" id="reportEmailSafe">[ Mark Safe ]</button>
-            <button type="button" class="btn btn-small btn-danger" id="reportEmailPhishing">[ Report Phishing ]</button>
+            <button type="button" class="btn btn-small btn-success" id="reportEmailSafe">Looks Safe</button>
+            <button type="button" class="btn btn-small btn-danger" id="reportEmailPhishing">Report Scam</button>
           </div>
         </div>
       </div>
 
       <div id="emailLoading" class="email-loading" style="display:none;">
         <div class="spinner"></div>
-        <span>* Analyzing email content…</span>
+        <span>Checking email…</span>
       </div>
 
       <div id="emailError" class="error" style="display:none;">
         <div class="error-content">
-          <div class="error-message">[!] Email Analysis Error</div>
+          <div class="error-message">Could not check email</div>
           <div class="error-details">Check inputs and try again.</div>
-          <button id="retryEmail" class="btn btn-primary" type="button">[ Retry ]</button>
+          <button id="retryEmail" class="btn btn-primary" type="button">Try Again</button>
         </div>
       </div>
 
       <div class="term-box email-tips">
-        <span class="term-box-title">┌─ SECURITY TIPS ────┐</span>
-        <div class="tip-item">[!] Never click urgent KYC / password links blindly.</div>
-        <div class="tip-item">[!] Check that sender domain matches the real brand.</div>
+        <span class="term-box-title">Quick Tips</span>
+        <div class="tip-item">• Be careful with urgent KYC or password links.</div>
+        <div class="tip-item">• Check that the sender address matches the real company.</div>
       </div>
     </section>
 
     <!-- HISTORY TAB -->
     <section id="history-tab" class="tab-content">
       <div class="term-box">
-        <span class="term-box-title">┌─ SESSION STATS ────┐</span>
+        <span class="term-box-title">Summary</span>
         <div class="stats-grid">
           <div class="stats-card">
             <div class="stats-number" id="totalScans">0</div>
-            <div class="stats-label">Total Scans</div>
+            <div class="stats-label">Checked</div>
           </div>
           <div class="stats-card">
             <div class="stats-number" id="threatsBlocked">0</div>
-            <div class="stats-label">Threats Blocked</div>
+            <div class="stats-label">Scams</div>
           </div>
           <div class="stats-card">
             <div class="stats-number" id="safeSites">0</div>
-            <div class="stats-label">Safe Sites</div>
+            <div class="stats-label">Safe</div>
           </div>
           <div class="stats-card">
             <div class="stats-number" id="lastScan">—</div>
-            <div class="stats-label">Last Scan</div>
+            <div class="stats-label">Last Check</div>
           </div>
         </div>
       </div>
 
       <div class="term-box">
-        <span class="term-box-title">┌─ URL HISTORY ──────┐</span>
+        <span class="term-box-title">Websites Checked</span>
         <div id="scanHistory">
-          <div class="empty-state">No scan history yet</div>
+          <div class="empty-state">Nothing checked yet</div>
         </div>
       </div>
 
       <div class="term-box history-section" id="emailHistorySection">
-        <span class="term-box-title">┌─ EMAIL HISTORY ────┐</span>
+        <span class="term-box-title">Emails Checked</span>
         <div id="emailHistoryList">
-          <div class="empty-state">No email analysis history yet</div>
+          <div class="empty-state">No emails checked yet</div>
         </div>
       </div>
     </section>
@@ -270,72 +268,72 @@
     <!-- SETTINGS TAB -->
     <section id="settings-tab" class="tab-content">
       <div class="term-box">
-        <span class="term-box-title">┌─ API &amp; COMPANION ──┐</span>
+        <span class="term-box-title">Fox &amp; Connection</span>
         <div class="settings-item settings-item-col">
-          <label for="phApiKey" class="settings-label">API Server Key (X-API-Key):</label>
+          <label for="phApiKey" class="settings-label">Optional Server Password:</label>
           <div class="input-with-copy">
-            <input type="password" id="phApiKey" class="form-input" placeholder="PH_API_KEY from server .env">
-            <button type="button" id="phApiKeySave" class="btn btn-primary btn-small">[ Save ]</button>
+            <input type="password" id="phApiKey" class="form-input" placeholder="Only if you set PH_API_KEY">
+            <button type="button" id="phApiKeySave" class="btn btn-primary btn-small">Save</button>
           </div>
           <div id="phApiKeyMsg" class="notification-description"></div>
         </div>
 
         <div class="settings-item">
-          <div class="settings-label">Show Floating Kitsune Companion</div>
+          <div class="settings-label">Show Floating Fox</div>
           <div class="toggle-switch">
-            <input type="checkbox" id="kitsuneVisibleToggle" checked aria-label="Show floating Kitsune companion">
+            <input type="checkbox" id="kitsuneVisibleToggle" checked aria-label="Show floating fox">
             <span class="toggle-slider"></span>
           </div>
         </div>
       </div>
 
       <div class="term-box">
-        <span class="term-box-title">┌─ SCANNER OPTIONS ──┐</span>
+        <span class="term-box-title">Safety Settings</span>
         <div class="settings-item">
-          <div class="settings-label">Real-time Protection</div>
+          <div class="settings-label">Auto Check Websites</div>
           <div class="toggle-switch"><input type="checkbox" id="realtimeProtection" checked><span class="toggle-slider"></span></div>
         </div>
         <div class="settings-item">
-          <div class="settings-label">Auto-scan Downloads</div>
+          <div class="settings-label">Check Downloaded Files</div>
           <div class="toggle-switch"><input type="checkbox" id="autoScanDownloads"><span class="toggle-slider"></span></div>
         </div>
         <div class="settings-item">
-          <div class="settings-label">Show Notifications</div>
+          <div class="settings-label">Show Pop-up Warnings</div>
           <div class="toggle-switch"><input type="checkbox" id="showNotifications" checked><span class="toggle-slider"></span></div>
         </div>
         <div class="settings-item">
-          <div class="settings-label">Block Suspicious Links</div>
+          <div class="settings-label">Warn on Risky Links</div>
           <div class="toggle-switch"><input type="checkbox" id="blockSuspicious" checked><span class="toggle-slider"></span></div>
         </div>
         <div class="settings-item">
-          <div class="settings-label">Deep Learning Analysis</div>
+          <div class="settings-label">Smart AI Check</div>
           <div class="toggle-switch"><input type="checkbox" id="deepLearning" checked><span class="toggle-slider"></span></div>
         </div>
 
         <div class="notification-settings">
-          <h4>Alert Behavior</h4>
+          <h4>Alerts</h4>
           <div class="notification-option">
-            <div><div class="notification-label">Automatic Threat Alerts</div></div>
+            <div><div class="notification-label">Auto Scam Alerts</div></div>
             <div class="toggle-switch"><input type="checkbox" id="autoThreatAlerts" checked><span class="toggle-slider"></span></div>
           </div>
           <div class="notification-option">
-            <div><div class="notification-label">Critical Threat Sounds</div></div>
+            <div><div class="notification-label">Alert Sounds</div></div>
             <div class="toggle-switch"><input type="checkbox" id="criticalSounds" checked><span class="toggle-slider"></span></div>
           </div>
           <div class="notification-option">
-            <div><div class="notification-label">Low Risk Notifications</div></div>
+            <div><div class="notification-label">Low-Risk Alerts</div></div>
             <div class="toggle-switch"><input type="checkbox" id="lowRiskNotifications"><span class="toggle-slider"></span></div>
           </div>
           <div class="notification-option">
-            <div><div class="notification-label">Badge Status Updates</div></div>
+            <div><div class="notification-label">Toolbar Badge Updates</div></div>
             <div class="toggle-switch"><input type="checkbox" id="badgeUpdates" checked><span class="toggle-slider"></span></div>
           </div>
         </div>
 
         <div class="action-buttons">
-          <button type="button" class="btn" id="clearHistory">[ Clear History ]</button>
-          <button type="button" class="btn" id="exportSettings">[ Export Settings ]</button>
-          <button type="button" class="btn" id="testNotifications">[ Test Alert ]</button>
+          <button type="button" class="btn" id="clearHistory">Clear History</button>
+          <button type="button" class="btn" id="exportSettings">Save Settings</button>
+          <button type="button" class="btn" id="testNotifications">Test Alert</button>
         </div>
       </div>
     </section>
@@ -343,15 +341,16 @@
     <!-- HELP TAB -->
     <section id="help-tab" class="tab-content">
       <div class="term-box help-section">
-        <span class="term-box-title">┌─ HELP &amp; SHORTCUTS ─┐</span>
+        <span class="term-box-title">Quick Guide</span>
         <div class="help-title">How It Works</div>
-        <div class="help-item">Checks active tab URLs, SMS lures, emails, and Indian bank lookalikes against your local PhishingHunter API server.</div>
+        <div class="help-item">Checks websites, text messages, and emails locally on your computer.</div>
         <div class="help-title">Shortcuts</div>
         <div class="help-item">
-          • <code>Shift+0</code> on any page toggles Kitsune Link Inspect mode<br>
-          • Click the floating Kitsune fox for page checks, Test mode, and chat
+          • Press <code>Shift+9</code> to scan any site, or screenshot &amp; check Gmail / WhatsApp / SMS<br>
+          • Press <code>Shift+0</code> on any page, then click a link to test it safely<br>
+          • Click the floating fox for quick checks or to hide it
         </div>
-        <div class="version-info">PhishingHunter v2.1.0 · Terminal CLI Edition</div>
+        <div class="version-info">Kitsune Guard v2.1</div>
       </div>
     </section>
   </div>

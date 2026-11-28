@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+showcase/
+PhishingHunter_Showcase.zip
+tests/
+training/
+models/email/
+docs/
+.env
+data/

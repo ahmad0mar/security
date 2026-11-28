@@ -1,4 +1,4 @@
-# Core API + URL detection
+# Core API + URL detection (kept lean for Vercel serverless compatibility)
 flask>=3.0,<4
 flask-cors>=4.0
 flask-limiter>=3.5
@@ -11,7 +11,6 @@ validators>=0.22
 tld>=0.13
 cryptography>=41
 numpy>=1.26
-pandas>=2.1
 scipy>=1.11
 # Model files are pickled with this version - keep it pinned so they load cleanly.
 scikit-learn==1.8.0

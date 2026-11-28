@@ -84,7 +84,6 @@
     if (statusDot) statusDot.textContent = GLYPHS.bullet;
   }
 
-  const FOX_SPINNER_VERBS = ['Sniffing', 'Tracking', 'Pouncing', 'Digging'];
   let spinnerTimer = null;
   let spinnerTick = 0;
   let spinnerStartedAt = 0;
@@ -102,9 +101,9 @@
     const secEl = $('scanElapsedSec');
     if (!glyphEl || !verbEl || !secEl) return;
 
+    verbEl.textContent = 'Scanning';
     if (prefersReducedMotion()) {
       glyphEl.textContent = '*';
-      verbEl.textContent = 'Scanning';
       secEl.textContent = '0';
       return;
     }
@@ -112,7 +111,6 @@
     const frames = [GLYPHS.spin, '+', 'x', 'o'];
     const update = () => {
       glyphEl.textContent = frames[spinnerTick % frames.length];
-      verbEl.textContent = FOX_SPINNER_VERBS[Math.floor(spinnerTick / 3) % FOX_SPINNER_VERBS.length];
       secEl.textContent = String(Math.floor((Date.now() - spinnerStartedAt) / 1000));
       spinnerTick += 1;
     };
@@ -124,50 +122,6 @@
     clearInterval(spinnerTimer);
     spinnerTimer = null;
   }
-
-  const PRESETS = {
-    url: [
-      { label: 'SBI KYC Spoof', value: 'http://sbi-kyc-update.invalid/login' },
-      { label: 'Paytm Lookalike', value: 'https://paytm-refund-claim.invalid/upi' },
-      { label: 'Official HDFC', value: 'https://www.hdfcbank.com/' },
-      { label: 'Cyrillic IDN Spoof', value: 'https://sbі.co.in/login' },
-    ],
-    sms: [
-      {
-        label: 'SBI KYC Freeze',
-        value: 'URGENT: Your SBI YONO account will be suspended today. Update KYC immediately at http://sbi-kyc-update.invalid/login',
-      },
-      {
-        label: 'Electricity Cut + Link',
-        value: 'Dear Consumer your electricity power will be disconnected tonight at 9:30 PM. Verify bill at http://power-bill-pay.invalid',
-      },
-      {
-        label: 'Genuine Bank Alert',
-        value: 'Rs. 450.00 debited from A/C XX1234 on 27-11 for grocery store purchase. If not you, visit https://www.hdfcbank.com/',
-      },
-    ],
-    email: [
-      {
-        label: 'Fake KYC Urgent Email',
-        sender: 'security@sbi-alerts-verify.tk',
-        subject: 'URGENT Action Required: Account Suspended - Verify KYC',
-        body: 'Dear Customer, your internet banking access has been restricted. Click here immediately to verify your account password and PAN details before midnight.',
-      },
-      {
-        label: 'Normal Team Update',
-        sender: 'colleague@company.com',
-        subject: 'Project sync notes for Friday',
-        body: 'Hi team, please review the sprint checklist before tomorrow morning standup. Thanks!',
-      },
-    ],
-    lookalike: [
-      { label: 'sbl.co.in (Homoglyph)', value: 'sbl.co.in' },
-      { label: 'paytm-refund.tk', value: 'paytm-refund.tk' },
-      { label: 'Brand Radar: sbi', value: 'sbi' },
-      { label: 'Brand Radar: phonepe', value: 'phonepe' },
-      { label: 'Official: icicibank.com', value: 'icicibank.com' },
-    ],
-  };
 
   const state = {
     mode: 'url',
@@ -281,12 +235,12 @@
     const fabContainer = $('fabMascot');
     if (fabContainer) {
       fabContainer.dataset.mood = mood;
-      fabContainer.replaceChildren(buildMascotSprite(mood, 56));
+      fabContainer.replaceChildren(buildMascotSprite(mood, 38));
     }
     const drawerContainer = $('drawerMascot');
     if (drawerContainer) {
       drawerContainer.dataset.mood = mood;
-      drawerContainer.replaceChildren(buildMascotSprite(mood, 36));
+      drawerContainer.replaceChildren(buildMascotSprite(mood, 32));
     }
     const welcomeSprite = $('welcomeFoxSprite');
     if (welcomeSprite) {
@@ -306,7 +260,7 @@
     const badge = $('apiKeyStatusBadge');
     if (!badge) return;
     const saved = (localStorage.getItem(STORAGE_KEYS.apiKey) || '').trim();
-    badge.textContent = saved ? 'Key: Configured' : 'Key: Open';
+    badge.textContent = saved ? 'Password Lock: Saved' : 'Password Lock: Off';
   }
 
   // Theme management (defaults to calm dark terminal CLI; switches light/dark via button or Alt+T)
@@ -325,7 +279,7 @@
     document.documentElement.dataset.theme = normalized;
     const toggleBtn = $('themeToggleBtn');
     if (toggleBtn) {
-      toggleBtn.textContent = normalized === 'dark' ? '[ Theme: Dark ]' : '[ Theme: Light ]';
+      toggleBtn.textContent = normalized === 'dark' ? 'Theme: Dark' : 'Theme: Light';
     }
     const footerTheme = $('footerThemeText');
     if (footerTheme) {
@@ -358,7 +312,7 @@
         state.layersCount = layers;
         $('kpiLayersCount').textContent = String(layers);
         dot.className = 'status-glyph online';
-        const txt = `Online · ${layers} layers`;
+        const txt = `Online · ${layers} safety checks`;
         label.textContent = txt;
         if (footerHealth) footerHealth.textContent = `Server: ${txt}`;
         const chatHealth = $('chatFooterHealth');
@@ -376,7 +330,7 @@
         const acc = m.accuracy ?? m.test_accuracy ?? m.roc_auc;
         if (typeof acc === 'number') {
           const pct = acc <= 1 ? (acc * 100).toFixed(1) : acc.toFixed(1);
-          $('modelAccuracyBadge').textContent = `Model: ${pct}% acc`;
+          $('modelAccuracyBadge').textContent = `AI Accuracy: ${pct}%`;
         }
       }
     } catch {
@@ -386,7 +340,7 @@
     }
   }
 
-  // Mode Tabs & Presets
+  // Mode Tabs
   function setMode(mode) {
     state.mode = mode;
     document.querySelectorAll('.mode-pill').forEach((btn) => {
@@ -398,29 +352,7 @@
     for (const m of ['url', 'sms', 'email', 'lookalike']) {
       $(`panel-${m}`).hidden = m !== mode;
     }
-    renderPresets(mode);
     $('formErrorBanner').hidden = true;
-  }
-
-  function renderPresets(mode) {
-    const strip = $('presetStrip');
-    strip.replaceChildren();
-    const list = PRESETS[mode] || [];
-    strip.appendChild(el('span', { className: 'field-label', style: { margin: '0 4px 0 0' }, textContent: 'Try:' }));
-    for (const item of list) {
-      const btn = el('button', { type: 'button', className: 'preset-btn', textContent: item.label });
-      btn.addEventListener('click', () => {
-        if (mode === 'url') $('urlInput').value = item.value;
-        else if (mode === 'sms') $('smsInput').value = item.value;
-        else if (mode === 'lookalike') $('lookalikeInput').value = item.value;
-        else if (mode === 'email') {
-          $('emailSenderInput').value = item.sender;
-          $('emailSubjectInput').value = item.subject;
-          $('emailBodyInput').value = item.body;
-        }
-      });
-      strip.appendChild(btn);
-    }
   }
 
   // Normalize & Execute Scans
@@ -654,6 +586,76 @@
     };
   }
 
+  const LEXICAL_PLAIN_MAP = {
+    host_entropy: 'Random-looking website name',
+    url_entropy: 'Random-looking web address',
+    url_length: 'Length of the web link',
+    host_length: 'Length of website name',
+    path_length: 'Length of page path',
+    num_dots: 'Extra dots in web address',
+    num_hyphens: 'Dashes (-) in web address',
+    num_underscores: 'Underscores (_) in link',
+    num_slashes: 'Sub-folders in link',
+    num_digits: 'Numbers in site name',
+    n_digits: 'Numbers in site name',
+    n_digits_ratio: 'Many numbers in web link',
+    has_port: 'Unusual port number',
+    n_dots: 'Extra dots in web address',
+    n_hyphens: 'Dashes in web address',
+    n_subdomains: 'Extra sections before main name',
+    is_ip: 'Uses raw numbers instead of a name',
+    has_ip: 'Uses raw numbers instead of a name',
+    has_https: 'Has HTTPS security lock',
+    is_https: 'Has HTTPS security lock',
+    has_at: 'Uses tricky "@" symbol in link',
+    suspicious_tld: 'Unusual or cheap web ending',
+    subdomain_count: 'Extra sections before main name',
+    query_length: 'Extra tracking code in link',
+  };
+
+  function isNoiseXaiFeature(raw) {
+    return String(raw || '').startsWith('char:');
+  }
+
+  function humanizeFeature(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return 'Link pattern';
+    const colon = s.indexOf(':');
+    if (colon === -1) return s.replace(/_/g, ' ');
+    const kind = s.slice(0, colon);
+    const name = s.slice(colon + 1);
+    if (kind === 'lex') {
+      if (LEXICAL_PLAIN_MAP[name]) return LEXICAL_PLAIN_MAP[name];
+      return name.replace(/^n_/, 'Number of ').replace(/_/g, ' ');
+    }
+    if (kind === 'word') return `Contains "${name}"`;
+    if (kind === 'char') return `Pattern "${name}"`;
+    return `${kind}: ${name}`;
+  }
+
+  function humanizeLayerName(name) {
+    const map = {
+      'Basic Validation': 'Web Address Format',
+      'Feature Analysis': 'Suspicious Words & Length',
+      'Content Analysis': 'Page Text & Links',
+      'ML Classification': 'AI Scam Detector',
+      'Live Website Verification': 'Live Website Check',
+      'Live Analysis': 'Live Website Check',
+      'Lookalike Detection': 'Fake Brand Check',
+      'Final Verdict': 'Overall Safety Check',
+    };
+    return map[name] || name || 'Safety Check';
+  }
+
+  function humanizeVerdict(verdict, isThreat, score) {
+    const v = String(verdict || '').toUpperCase();
+    if (v === 'CRITICAL' || score >= 80) return 'DANGEROUS';
+    if (v === 'HIGH' || isThreat) return 'HIGH RISK';
+    if (v === 'SUSPICIOUS' || v === 'MEDIUM' || score >= 35) return 'BE CAREFUL';
+    if (v === 'SAFE' || v === 'LOW') return 'LOOKS SAFE';
+    return v || 'CHECKED';
+  }
+
   function classifySignal(text, record) {
     const s = String(text || '').toLowerCase();
     const isRiskWord = /(phish|spoof|impersonat|suspicious|urgent|blocked|suspend|kyc|risk|critical|high|fake|homoglyph|mismatch|typosquat|malicious|ip address|untrusted|expired|no https)/.test(s);
@@ -683,31 +685,33 @@
     else if (score >= 55 || record.isThreat) tier = 'danger';
     else if (score >= 30 || record.verdict === 'SUSPICIOUS') tier = 'warn';
 
+    const friendlyVerdict = humanizeVerdict(record.verdict, record.isThreat, score);
     const filled = Math.round((score / 100) * 10);
     const barCells = GLYPHS.block.repeat(filled) + '-'.repeat(10 - filled);
     const riskBar = $('riskTextBar');
     if (riskBar) {
       riskBar.className = `risk-text-bar ${tier}`;
-      riskBar.textContent = `RISK [${barCells}] ${score}%  ${record.verdict}`;
+      riskBar.textContent = `SAFETY SCORE [${barCells}] ${score}% risk · ${friendlyVerdict}`;
     }
 
     const actionLabels = {
-      url: 'Analyzing URL',
-      sms: 'Analyzing SMS',
-      email: 'Analyzing Email',
-      lookalike: 'Analyzing Domain / Brand',
+      url: 'Checked website link',
+      sms: 'Checked text message',
+      email: 'Checked email',
+      lookalike: 'Checked website brand',
     };
     const bulletEl = $('transcriptBulletGlyph');
     if (bulletEl) bulletEl.textContent = GLYPHS.bullet;
     const actEl = $('reportActionLabel');
-    if (actEl) actEl.textContent = actionLabels[record.type] || 'Analyzing artifact';
+    if (actEl) actEl.textContent = actionLabels[record.type] || 'Checked item';
 
     $('reportScoreNum').textContent = String(score);
     const badge = $('reportVerdictBadge');
     badge.className = `verdict-badge ${tier}`;
-    badge.textContent = record.verdict;
+    badge.textContent = friendlyVerdict;
 
-    $('reportTypeTag').textContent = `┌─ ${record.type.toUpperCase()} TRANSCRIPT ──────┐`;
+    const kindTags = { url: 'Link Result', sms: 'Text Result', email: 'Email Result', lookalike: 'Fake Site Result' };
+    $('reportTypeTag').textContent = kindTags[record.type] || 'Safety Result';
     $('reportTimingTag').textContent = `${record.elapsedMs} ms`;
     $('reportHeadline').textContent = record.headline;
     $('reportTargetText').textContent = record.target;
@@ -716,8 +720,8 @@
     const lookalikeEl = $('lookalikeCallout');
     if (record.lookalike?.is_lookalike) {
       lookalikeEl.hidden = false;
-      $('lookalikeCalloutTitle').textContent = `[!] Impersonating ${record.lookalike.matched_brand} (${record.lookalike.technique})`;
-      $('lookalikeCalloutBody').textContent = `${record.lookalike.reason}. Official domain: ${record.lookalike.official_domain}`;
+      $('lookalikeCalloutTitle').textContent = `[!] Fake site pretending to be ${record.lookalike.matched_brand}`;
+      $('lookalikeCalloutBody').textContent = `${record.lookalike.reason}. Real website: ${record.lookalike.official_domain}`;
     } else {
       lookalikeEl.hidden = true;
     }
@@ -725,21 +729,22 @@
     // Feedback visibility (only for URL scans)
     $('feedbackGroup').hidden = record.type !== 'url';
 
-    // Explainable AI section
+    // Plain-English AI Breakdown
     const xaiSec = $('xaiSection');
     if (record.explain && (record.explain.toward_phishing?.length || record.explain.toward_legitimate?.length)) {
       xaiSec.hidden = false;
-      const probaPct = Math.round((record.explain.phishing_probability || 0) * 100);
-      $('xaiCaption').textContent = `ML Probability: ${probaPct}% · Threshold: ${Math.round((record.explain.decision_threshold || 0.5) * 100)}%`;
+      $('xaiCaption').textContent = `Score: ${score}% risk`;
 
-      renderXaiBars($('xaiPhishingBars'), record.explain.toward_phishing || [], 'risk');
-      renderXaiBars($('xaiLegitBars'), record.explain.toward_legitimate || [], 'safe');
+      const riskClean = (record.explain.toward_phishing || []).filter((i) => !isNoiseXaiFeature(i.feature));
+      const safeClean = (record.explain.toward_legitimate || []).filter((i) => !isNoiseXaiFeature(i.feature));
+      renderXaiBars($('xaiPhishingBars'), riskClean.length ? riskClean : (record.explain.toward_phishing || []), 'risk');
+      renderXaiBars($('xaiLegitBars'), safeClean, 'safe');
 
       const lexStrip = $('xaiLexicalStrip');
       lexStrip.replaceChildren();
       const lexical = record.explain.lexical || {};
       for (const [k, v] of Object.entries(lexical)) {
-        lexStrip.appendChild(el('span', { className: 'lex-chip', textContent: `${k}: ${v}` }));
+        lexStrip.appendChild(el('span', { className: 'lex-chip', textContent: `${humanizeFeature(`lex:${k}`)}: ${v}` }));
       }
     } else {
       xaiSec.hidden = true;
@@ -789,14 +794,14 @@
     layersGrid.replaceChildren();
     if (record.layers?.length) {
       layersSec.hidden = false;
-      $('ensembleCaption').textContent = record.ensemble?.consensus ? `Consensus: ${record.ensemble.consensus}` : '';
+      $('ensembleCaption').textContent = record.ensemble?.consensus ? `Agreement: ${record.ensemble.consensus}` : '';
       for (const layer of record.layers) {
-        const flags = layer.flags?.length ? layer.flags : ['No issues flagged'];
+        const flags = layer.flags?.length ? layer.flags : ['No problems found'];
         layersGrid.appendChild(
           el('div', { className: 'layer-card' }, [
             el('div', { className: 'layer-head' }, [
-              el('span', { className: 'layer-name', textContent: layer.layer || 'Layer' }),
-              el('span', { className: 'layer-score', textContent: `${Math.round(layer.risk_score || 0)}%` }),
+              el('span', { className: 'layer-name', textContent: humanizeLayerName(layer.layer) }),
+              el('span', { className: 'layer-score', textContent: `${Math.round(layer.risk_score || 0)}% risk` }),
             ]),
             el(
               'ul',
@@ -826,34 +831,37 @@
 
     // Sync mascot mood
     if (tier === 'critical' || tier === 'danger') {
-      setMascotMood('danger', `Alert · Caught ${record.verdict} threat (${score}%)`);
+      setMascotMood('danger', `Careful! Looks dangerous (${score}% risk)`);
     } else if (tier === 'warn') {
-      setMascotMood('warn', `Caution · ${score}% risk detected`);
+      setMascotMood('warn', `Be careful · ${score}% risk`);
     } else {
-      setMascotMood('safe', `All clear · ${record.verdict} (${score}%)`);
+      setMascotMood('safe', `Looks safe (${score}% risk)`);
     }
   }
 
   function renderXaiBars(container, items, variant) {
     container.replaceChildren();
     if (!items.length) {
-      container.appendChild(el('div', { className: 'history-empty', textContent: 'No dominant signals in this direction.' }));
+      container.appendChild(el('div', { className: 'history-empty', textContent: 'Nothing notable here.' }));
       return;
     }
     const maxAbs = Math.max(...items.map((i) => Math.abs(Number(i.contribution) || 0)), 0.01);
     for (const item of items.slice(0, 6)) {
       const val = Number(item.contribution) || 0;
-      const pct = Math.max(8, Math.round((Math.abs(val) / maxAbs) * 100));
-      const sign = val >= 0 ? '+' : '';
+      const absVal = Math.abs(val);
+      const pct = Math.max(8, Math.round((absVal / maxAbs) * 100));
+      const impactText = variant === 'risk'
+        ? (absVal >= 1.5 ? 'Strong red flag' : absVal >= 0.7 ? 'Medium red flag' : 'Minor clue')
+        : (absVal >= 1.0 ? 'Good sign' : 'Small safe clue');
       container.appendChild(
         el('div', { className: 'xai-row' }, [
           el('div', { className: 'xai-label-wrap' }, [
-            el('span', { className: 'xai-feat-name', textContent: item.feature, title: item.feature }),
+            el('span', { className: 'xai-feat-name', textContent: humanizeFeature(item.feature), title: `Technical code: ${item.feature} (${val >= 0 ? '+' : ''}${val.toFixed(2)})` }),
             el('div', { className: 'xai-bar-track' }, [
               el('div', { className: `xai-bar-fill ${variant}`, style: { width: `${pct}%` } }),
             ]),
           ]),
-          el('span', { className: 'xai-weight', textContent: `${sign}${val.toFixed(2)}` }),
+          el('span', { className: 'xai-weight', textContent: impactText }),
         ])
       );
     }
@@ -888,12 +896,13 @@
     });
 
     if (!filtered.length) {
-      list.appendChild(el('div', { className: 'history-empty', textContent: 'No matching scans in history.' }));
+      list.appendChild(el('div', { className: 'history-empty', textContent: 'Nothing checked yet.' }));
       return;
     }
 
     for (const item of filtered) {
       const tier = item.isThreat ? 'danger' : 'safe';
+      const friendlyV = humanizeVerdict(item.verdict, item.isThreat, item.riskScore);
       const scoreBadge = el('span', {
         className: `history-item-score verdict-badge ${tier}`,
         textContent: `${item.riskScore}%`,
@@ -903,7 +912,7 @@
           el('div', { className: 'history-item-target', textContent: item.target }),
           el('div', {
             className: 'history-item-meta',
-            textContent: `${item.type.toUpperCase()} · ${item.verdict} · ${new Date(item.timestamp).toLocaleTimeString()}`,
+            textContent: `${item.type.toUpperCase()} · ${friendlyV} · ${new Date(item.timestamp).toLocaleTimeString()}`,
           }),
         ]),
         scoreBadge,
@@ -1042,9 +1051,9 @@
     const fab = $('mascotFab');
     drawer.classList.toggle('open', next);
     drawer.setAttribute('aria-hidden', next ? 'false' : 'true');
-    fab.setAttribute('aria-expanded', next ? 'true' : 'false');
+    if (fab) fab.setAttribute('aria-expanded', next ? 'true' : 'false');
     if (next) {
-      $('assistantNudge').hidden = true;
+      if ($('assistantNudge')) $('assistantNudge').hidden = true;
       localStorage.setItem(STORAGE_KEYS.nudgeDismissed, '1');
       setTimeout(() => $('assistantInput').focus(), 140);
     }
@@ -1094,12 +1103,13 @@
     $('assistantMessages').replaceChildren();
     appendChatMessage(
       'bot',
-      'Hi! I am Kitsune Guard. Ask me to test a suspicious link, scan an SMS, inspect brand lookalikes, explain why a URL scored high, or generate a full security report.',
+      'Hi! I am Kitsune. Paste any website link or text message here, and I will tell you in plain English if it looks safe or like a scam.',
       {
         cardLines: [
-          'Examples: "test https://sbi-kyc-update.invalid"',
-          '"sms URGENT: Your UPI is blocked"',
-          '"lookalike paytm-refund.tk" or "get report"',
+          'Examples you can try:',
+          '• "test https://sbi-kyc-update.invalid"',
+          '• "sms URGENT: Your UPI is blocked"',
+          '• "why" or "show summary"',
         ],
       }
     );
@@ -1152,20 +1162,19 @@
           exp = await apiFetch(`/explain_url?url=${encodeURIComponent(target.target)}`);
         }
         if (exp) {
-          const riskTop = (exp.toward_phishing || []).slice(0, 4).map((f) => `+${f.contribution} ${f.feature}`);
-          const safeTop = (exp.toward_legitimate || []).slice(0, 3).map((f) => `${f.contribution} ${f.feature}`);
+          const riskTop = (exp.toward_phishing || []).slice(0, 4).map((f) => `Red flag: ${humanizeFeature(f.feature)}`);
+          const safeTop = (exp.toward_legitimate || []).slice(0, 3).map((f) => `Good sign: ${humanizeFeature(f.feature)}`);
           setMascotMood(target.isThreat ? 'danger' : 'safe', 'Explanation ready');
-          appendChatMessage('bot', `Exact ML explanation for ${target.target}:`, {
+          appendChatMessage('bot', `Why ${target.target} scored ${Math.round((exp.phishing_probability || 0) * 100)}% risk:`, {
             cardLines: [
-              `ML Phishing Probability: ${Math.round((exp.phishing_probability || 0) * 100)}%`,
-              ...(riskTop.length ? [`Risk drivers: ${riskTop.join(', ')}`] : []),
-              ...(safeTop.length ? [`Safe signals: ${safeTop.join(', ')}`] : []),
+              ...riskTop,
+              ...safeTop,
             ],
           });
         } else {
           setMascotMood(target.isThreat ? 'danger' : 'safe', 'Signals summarized');
-          appendChatMessage('bot', `Signals behind the ${target.verdict} (${target.riskScore}%) verdict:`, {
-            cardLines: (target.reasons || ['No flags recorded.']).slice(0, 5),
+          appendChatMessage('bot', `Reasons behind this result (${target.riskScore}% risk):`, {
+            cardLines: (target.reasons || ['No warning signs found.']).slice(0, 5),
           });
         }
         return;
@@ -1288,14 +1297,13 @@
     detectGlyphSupport();
     initTheme();
     updateApiKeyStatus();
-    setMascotMood('idle', 'Ready · Listening for links, SMS & reports');
+    setMascotMood('idle', 'Ready');
     seedWelcomeMessage();
-    renderPresets('url');
     renderTelemetry();
     renderHistory();
     refreshHealth();
 
-    if (localStorage.getItem(STORAGE_KEYS.nudgeDismissed) === '1') {
+    if ($('assistantNudge') && localStorage.getItem(STORAGE_KEYS.nudgeDismissed) === '1') {
       $('assistantNudge').hidden = true;
     }
 
@@ -1339,7 +1347,7 @@
       handleAssistantCommand('explain');
     });
     $('copyReportBtn').addEventListener('click', () => {
-      if (state.activeReport) copyText(buildMarkdownReport(state.activeReport), 'Markdown report copied');
+      if (state.activeReport) copyText(buildMarkdownReport(state.activeReport), 'Summary copied');
     });
     $('downloadReportBtn').addEventListener('click', () => {
       if (state.activeReport) {
@@ -1374,13 +1382,22 @@
       downloadTextFile(`phishinghunter-session-${Date.now()}.md`, buildSessionMarkdown());
     });
 
-    // Assistant pop-up events
-    $('mascotFab').addEventListener('click', () => toggleAssistant());
-    $('headerSummonBtn').addEventListener('click', () => toggleAssistant(true));
-    $('closeAssistantBtn').addEventListener('click', () => toggleAssistant(false));
-    $('dismissNudgeBtn').addEventListener('click', (e) => {
+    // Assistant & Extension Preview events
+    $('extensionPreviewBtn')?.addEventListener('click', () => {
+      const btn = $('extensionPreviewBtn');
+      const isNowOn = typeof window.toggleKitsuneWebPreview === 'function' ? window.toggleKitsuneWebPreview() : false;
+      if (btn) {
+        btn.setAttribute('aria-pressed', isNowOn ? 'true' : 'false');
+        btn.textContent = isNowOn ? 'Extension: ON' : 'Extension: OFF';
+        btn.classList.toggle('primary', isNowOn);
+      }
+    });
+    $('mascotFab')?.addEventListener('click', () => toggleAssistant());
+    $('headerSummonBtn')?.addEventListener('click', () => toggleAssistant(true));
+    $('closeAssistantBtn')?.addEventListener('click', () => toggleAssistant(false));
+    $('dismissNudgeBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      $('assistantNudge').hidden = true;
+      if ($('assistantNudge')) $('assistantNudge').hidden = true;
       localStorage.setItem(STORAGE_KEYS.nudgeDismissed, '1');
     });
     $('clearChatBtn').addEventListener('click', seedWelcomeMessage);

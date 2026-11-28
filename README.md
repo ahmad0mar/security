@@ -1,6 +1,7 @@
-# Phishing Hunter — AI-Powered Phishing Detection
+# Phishing Hunter (Kitsune Guard) — Local AI Scam & Phishing Shield
 
-![tests](https://github.com/<your-username>/PhishingHunter/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/ahmad0mar/security/actions/workflows/tests.yml/badge.svg)
+![license](https://img.shields.io/badge/License-MIT-green)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)
 
@@ -246,9 +247,11 @@ PhishingHunter/
 - **Email AI not used:** the DistilBERT weights are missing. See step 3 of Installation;
   the pattern engine still works without them.
 
-## License
+## License & Copyright
 
-MIT. See [LICENSE](LICENSE).
+**PhishingHunter & Kitsune Guard** is released under the **MIT License** — **Copyright (c) 2026 Ahmad Abdulmuhaimin** ([ahmad0mar/security](https://github.com/ahmad0mar/security)). See [LICENSE](LICENSE).
+
+Third-party open-source attributions required by upstream licenses are preserved in [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES/).
 
 ---
 
@@ -295,43 +298,39 @@ To test the Chrome extension UI: open `chrome://extensions/`, enable **Developer
 
 ---
 
-## Kitsune Guard Floating Companion & `Shift+0` Inspect Mode
+## Kitsune Guard Floating Companion, `Shift+9` & `Shift+0`
 
-Kitsune Guard is a floating pixel-art fox companion (`chrome_extension/kitsune_overlay.js`, using 22 sprites in `chrome_extension/assets/kitsune_sprites/`) injected inside an isolated **Shadow DOM** on top of every page, plus a full Web Workbench served at `http://localhost:5000/`.
+Kitsune Guard is a compact, borderless **48px** pixel-art fox companion (`chrome_extension/kitsune_overlay.js`, using 22 sprites in `chrome_extension/assets/kitsune_sprites/`) injected inside an isolated **Shadow DOM** on webpages, paired with a plain-English Web Checker at `http://localhost:5000/`.
 
 ### 1. Using the Floating Fox
-- **Drag & Position Memory:** Drag the fox anywhere on screen (switches to `hang` pose); its position, integer sprite size (`48px` / `96px` / `192px`), minimized state, and settings persist in `chrome.storage.local`.
-- **Quick Menu:** Click or activate via keyboard (`Enter`/`Space` — plays `hop1 -> hop2 -> hop3`) to open its speech-bubble menu (**Check this page**, **Inspect link (`Shift+0`)**, **Check a link / cmd**, **Check selected text**, **Get report**, **Explain risk**, **Auto hover**, **Test mode**, and **Open chat**).
-- **Minimize / Hide / Reduce Motion:** Use `–` to shrink Kitsune into a small pill, **Hide** to tuck it away (re-enable anytime under **Extension Popup → Settings → Show Floating Kitsune Companion**), or **RM** / **Reduce motion** (also respects OS `prefers-reduced-motion`) to keep static state sprites with no bobbing, blinking, shaking, or hopping.
-- **Built-in Reaction Demo (`Test mode`):** Click **Test mode** in the menu to cycle through every fox state for 2 seconds each (`idle`, `stretch`, `yawn`, `sleep` + `zzz`, `click` hop, `scanning`, `safe`, `warning` + `?`, `danger` + `!`, `inspect` + magnifier, `offline` + `"I can't reach my brain"`, and `dragging` + `hang`). Also sleeps (`sleep` + `zzz`) after 2 minutes of inactivity and wakes with `yawn` on click or nearby cursor movement.
+- **Drag & Position Memory:** Drag the fox anywhere on screen (switches to `hang` pose); its position and minimized state persist in `chrome.storage.local`.
+- **Quick Menu:** Click the fox (plays `hop1 -> hop2 -> hop3`) to open its compact menu (**Check site**, **Scan screen**, **Pick link**, **Check link**, **Check text**, **Last result**, **Why score?**, **Hover**, and **Ask Kitsune**), plus **Theme** and **Calm** motion toggles.
+- **Detailed Reason Button:** Click **Why?** for a quick summary or **Detailed Reason** for a complete plain-English explanation of all triggered rules, AI features, lookalike brand checks, all security layers, and safety guidance.
 
-### 2. Inspect Mode (`Shift+0` Hotkey)
+### 2. Smart Screen & Web Scan (`Shift+9`)
+- On **Gmail, Outlook, Yahoo, ProtonMail, WhatsApp Web, or Google Messages**: pressing **`Shift+9`** temporarily hides Kitsune, captures a live tab screenshot (`chrome.tabs.captureVisibleTab`), reads visible text and links locally via built-in Windows OCR (`POST /analyze_screenshot`), and shows an instant safety verdict.
+- On **any standard webpage**: pressing **`Shift+9`** scans the active site URL immediately.
+
+### 3. Safe Link Inspector (`Shift+0`)
 1. Press **`Shift+0`** anywhere on a page (automatically ignored while typing in inputs, textareas, or editable boxes). Press **`Escape`** or **`Shift+0`** again to exit.
-2. Hover over links to highlight them with a crosshair cursor and fox hint.
-3. Click any link — Kitsune **blocks the click before navigation** (so the page never loads or fetches the destination), sends **only the URL string** to your local PhishingHunter server, moves beside the link, and shows **Open anyway** (with a confirmation warning if risky), **Copy report**, **Block** (strikes through and disables the link), and **Details**.
-4. Use the hint toggle to switch between **Check one link** (default, auto-exits after one link) and **Keep checking**.
+2. Click any link — Kitsune **pauses navigation before opening**, sends **only the URL string** to your local PhishingHunter server, and shows **Open**, **Block**, and **Detailed Reason**.
 
-### 3. Auto Hover Mode (Off by Default)
-- Toggle **Auto hover** inside the fox menu. When enabled, hovering over a link for ~600 ms shows a small cached risk pill near the link, with per-page scan caps and rate-limit protection.
+### 4. Privacy & Security Notes
+- **Local-First Processing:** Predictions run locally on `http://localhost:5000`. Full page HTML is never scraped or uploaded to remote third-party servers.
+- **Auth & Protection:** Optional `X-API-Key` support (`PH_API_KEY` / `PH_ADMIN_KEY`), SSRF private-IP protections, and rate limiting.
+- **Offline / Error State:** If the local backend is offline or rejects your key (`401`/`403`), Kitsune switches to a clear offline state rather than failing silently.
 
-### 4. Text Commands (Chat Drawer & Bubble Menu)
-- `test <url>` — check a URL and show verdict + lookalike alerts
-- `sms <message>` — scan an SMS/message with India scam rules + link fusion
-- `lookalike <domain or brand>` — check Indian bank typosquats / homoglyphs
-- `get report` / `explain` / `health` — view the last report, ML feature weights, or backend status
+### License & Third-Party Notices
 
-### Privacy & Permissions Notes
-- **Minimal Data Sent:** Kitsune Guard sends **only the inspected URL string or user-selected text** to your local PhishingHunter backend (`http://localhost:5000`). It **never** sends full page contents or HTML from the overlay, and **never** navigates to or pre-fetches inspected links.
-- **No Hardcoded Keys & Existing MV3 Permissions:** All network calls route through `background.js` using `api_auth.js` (`X-API-Key` stored locally in `chrome.storage.local`). Zero extra permissions were added beyond PhishingHunter's existing Manifest V3 permissions (`activeTab`, `scripting`, `storage`, `notifications`, `tabs`, `webNavigation`).
-- **Offline / Error State:** If the local backend is offline, times out, or rejects your key (`401`/`403`), Kitsune switches to a clear *"I can't reach my brain"* state rather than failing silently.
+This repository (`PhishingHunter & Kitsune Guard`) is licensed under the **MIT License** — **Copyright (c) 2026 Ahmad Abdulmuhaimin** ([LICENSE](LICENSE)).
 
-### Credits & Third-Party Licences
+To comply with upstream open-source licenses for adapted components, original third-party notices remain preserved in `THIRD_PARTY_LICENSES/`:
 
-| Component | Upstream Repository | Licence | Location |
+| Component | Source | License | Notice File |
 |---|---|---|---|
-| Base URL/Email/Extension Platform | `rajamurugan77111-git/PhishingHunter` | MIT License | [LICENSE](LICENSE) |
-| SMS Classifier & Training Pipeline | `Userunknown84/Spam-Detection-System` | MIT License | [THIRD_PARTY_LICENSES/Spam-Detection-System-MIT.txt](THIRD_PARTY_LICENSES/Spam-Detection-System-MIT.txt) |
-| Lookalike-Domain Fuzzing Techniques | `elceef/dnstwist` (Copyright 2015–2023 Marcin Ulikowski) | Apache License 2.0 | [THIRD_PARTY_LICENSES/dnstwist-APACHE-2.0.txt](THIRD_PARTY_LICENSES/dnstwist-APACHE-2.0.txt) |
+| Base URL/Email/Extension Platform | Upstream PhishingHunter base | MIT License | [LICENSE](LICENSE) |
+| SMS Classifier Pipeline | `Userunknown84/Spam-Detection-System` (Copyright 2026 Userunknown84) | MIT License | [THIRD_PARTY_LICENSES/Spam-Detection-System-MIT.txt](THIRD_PARTY_LICENSES/Spam-Detection-System-MIT.txt) |
+| Lookalike-Domain Fuzzing Rules | `elceef/dnstwist` (Copyright 2015–2023 Marcin Ulikowski) | Apache License 2.0 | [THIRD_PARTY_LICENSES/dnstwist-APACHE-2.0.txt](THIRD_PARTY_LICENSES/dnstwist-APACHE-2.0.txt) |
 
 ---
 

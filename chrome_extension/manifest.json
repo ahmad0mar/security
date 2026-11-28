@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Enhanced Phishing Hunter",
+  "name": "PhishingHunter — Kitsune Guard",
   "version": "5.1.0",
-  "description": "AI-powered, multi-layer phishing detection with ensemble ML, visual analysis, and threat intelligence.",
+  "author": "Ahmad Abdulmuhaimin",
+  "homepage_url": "https://github.com/ahmad0mar/security",
+  "description": "Local-first AI phishing, scam, fake-site, and screenshot detector with Kitsune Guard.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -12,6 +14,8 @@
     "webNavigation"
   ],
   "host_permissions": [
+    "https://*/*",
+    "http://*/*",
     "http://localhost:5000/*",
     "https://localhost:5000/*",
     "http://127.0.0.1:5000/*",
@@ -32,7 +36,7 @@
     "type": "module"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' http://localhost:5000 https://localhost:5000 http://127.0.0.1:5000 https://127.0.0.1:5000;"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' http://localhost:5000 https://localhost:5000 http://127.0.0.1:5000 https://127.0.0.1:5000 https://*.vercel.app;"
   },
   "icons": {
     "16": "icon.png",
