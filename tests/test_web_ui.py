@@ -17,7 +17,7 @@ def client():
 
 
 def test_dashboard_routes_serve_assets(client):
-    for route in ("/", "/ui"):
+    for route in ("/", "/ui", "/api/index"):
         res = client.get(route)
         assert res.status_code == 200
         html = res.get_data(as_text=True)

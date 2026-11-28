@@ -3,6 +3,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 30,
+      "includeFiles": "{web_ui/**,detector/**,sms_phishing_ml/**,models/phishing_classifier.pkl,models/tfidf_vectorizer.pkl,models/evaluation_results.json,*.py}",
       "excludeFiles": "{venv/**,showcase/**,tests/**,training/**,models/email/**,PhishingHunter_Showcase.zip}"
     }
   },
