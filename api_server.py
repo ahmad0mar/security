@@ -1351,7 +1351,6 @@ WEB_UI_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web_ui')
 
 @app.route('/', methods=['GET'])
 @app.route('/ui', methods=['GET'])
-@app.route('/api/index', methods=['GET'])
 def serve_web_dashboard():
     """Serve the standalone interactive security workbench UI."""
     return send_from_directory(WEB_UI_DIR, 'index.html')

@@ -17,7 +17,7 @@ def client():
 
 
 def test_dashboard_routes_serve_assets(client):
-    for route in ("/", "/ui", "/api/index"):
+    for route in ("/", "/ui"):
         res = client.get(route)
         assert res.status_code == 200
         html = res.get_data(as_text=True)
@@ -42,7 +42,7 @@ def test_dashboard_routes_serve_assets(client):
 
 
 def test_vercel_entrypoint_imports():
-    from api.index import app
+    from app import app
     assert app is not None
 
 
